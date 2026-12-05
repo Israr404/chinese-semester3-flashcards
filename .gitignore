@@ -8,7 +8,9 @@ desktop.ini
 __pycache__/
 *.pyc
 
-# Large lecture binaries — uncomment the lines below if you decide NOT to track them
-# *.pptx
-# *.pdf
-# *.zip
+# Large lecture binaries — kept out of git on purpose (~110 MB for the slides).
+# Want them backed up anyway? Delete the 4 lines below, then:
+#     git add *.pptx && git commit -m "Add lecture slides"
+*.pptx
+*.pdf
+*.zip

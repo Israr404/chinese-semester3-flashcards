@@ -172,3 +172,10 @@ html_path = os.path.join(ROOT, "Chinese_Flashcards.html")
 with open(html_path, "w", encoding="utf-8", newline="\n") as f:
     f.write(out)
 print("wrote", html_path, len(out), "bytes")
+
+# repo-root index.html -> GitHub Pages serves it at the bare repo URL,
+# which is the short link you want on a phone
+index_path = os.path.join(os.path.dirname(ROOT), "index.html")
+with open(index_path, "w", encoding="utf-8", newline="\n") as f:
+    f.write(out)
+print("wrote", index_path, len(out), "bytes")

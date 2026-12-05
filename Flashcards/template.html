@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="汉语 Flash">
+<meta name="description" content="Chinese flashcards for lessons 25-34: 216 cards with pinyin and two example sentences each.">
 <title>Chinese Flashcards · Lessons 25–34</title>
 <style>
   :root{
@@ -99,6 +105,17 @@
     .card{padding:20px 16px;min-height:300px;border-radius:16px}
     .tagrow{font-size:10.5px}
   }
+  /* phones: no keyboard, bigger tap targets, no keyboard hints */
+  @media (hover:none){
+    .kb-hint{display:none}
+    button{padding:11px 15px;font-size:14px}
+    select{padding:11px 10px;font-size:14px}
+    .nav{gap:8px}
+    .counter{flex-basis:100%;order:-1}
+  }
+  @supports (padding:env(safe-area-inset-bottom)){
+    body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
@@ -151,7 +168,7 @@
   </div>
 
   <footer>
-    <kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>space</kbd> reveal · <kbd>s</kbd> shuffle<br>
+    <span class="kb-hint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>space</kbd> reveal · <kbd>s</kbd> shuffle<br></span>
     Source: lesson slide exports (25-1 … 34-2). No words outside those files.
   </footer>
 </div>
@@ -195,6 +212,13 @@ let deck = ALL.slice();
 let idx = 0;
 let shown = false;
 let hiOnly = false;
+
+// touch devices: no keyboard, so tell the user to tap instead
+const IS_TOUCH = window.matchMedia('(hover: none)').matches;
+const HINT_HIDDEN = IS_TOUCH ? 'Tap the card to reveal'
+                             : 'Say it out loud, then press space to reveal';
+const HINT_SHOWN  = IS_TOUCH ? 'Tap the card to hide the answer'
+                             : 'Press space to hide the answer';
 
 function rebuild(){
   const lesson = sel.value;
@@ -243,9 +267,7 @@ function render(){
 
   ans.classList.toggle('show', shown);
   cardEl.classList.toggle('shown', shown);
-  document.getElementById('hint').textContent = shown
-      ? 'Press space to hide the answer'
-      : 'Say it out loud, then press space to reveal';
+  document.getElementById('hint').textContent = shown ? HINT_SHOWN : HINT_HIDDEN;
   document.getElementById('flipBtn').textContent = shown ? 'Hide answer' : 'Show answer';
 }
 
