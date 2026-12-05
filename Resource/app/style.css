@@ -226,7 +226,7 @@ a{color:var(--blue);text-decoration:none}
   position:fixed;bottom:0;left:0;right:0;z-index:60;
   max-width:var(--shell);margin:0 auto;height:var(--nav-h);
   background:var(--surface);border-top:2px solid var(--border);
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(5,1fr);
   padding-bottom:env(safe-area-inset-bottom);
 }
 .nav button{
@@ -414,3 +414,23 @@ a{color:var(--blue);text-decoration:none}
     border-right:2px solid var(--border);min-height:100vh;box-shadow:var(--shadow)}
   .nav{border-left:2px solid var(--border);border-right:2px solid var(--border)}
 }
+
+/* ---------- class league ---------- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:4px 0 18px}
+.podium .p{flex:1;max-width:108px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.podium .pav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-weight:900;font-size:17px;border:3px solid var(--bg);
+  box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.podium .one .pav{width:56px;height:56px;font-size:20px}
+.podium .plinth{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:center;
+  font-size:19px;font-weight:900;color:rgba(0,0,0,.55);border:2px solid rgba(0,0,0,.05);
+  border-bottom:0}
+.podium .one .plinth{height:78px;background:linear-gradient(180deg,var(--yellow),var(--orange))}
+.podium .two .plinth{height:60px;background:linear-gradient(180deg,#C7D6E3,#9AAEC0)}
+.podium .three .plinth{height:48px;background:linear-gradient(180deg,#E4B87F,#C68B45)}
+.podium .nm{font-size:12.5px;font-weight:800;max-width:100%;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.podium .xp{font-size:11px;font-weight:800;color:var(--text-3)}
+.delta{font-size:10.5px;font-weight:900;margin-left:6px}
+.delta.up{color:var(--green-dark)}
+.delta.down{color:var(--red-dark)}

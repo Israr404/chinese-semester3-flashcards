@@ -235,7 +235,7 @@ a{color:var(--blue);text-decoration:none}
   position:fixed;bottom:0;left:0;right:0;z-index:60;
   max-width:var(--shell);margin:0 auto;height:var(--nav-h);
   background:var(--surface);border-top:2px solid var(--border);
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(5,1fr);
   padding-bottom:env(safe-area-inset-bottom);
 }
 .nav button{
@@ -424,6 +424,26 @@ a{color:var(--blue);text-decoration:none}
   .nav{border-left:2px solid var(--border);border-right:2px solid var(--border)}
 }
 
+/* ---------- class league ---------- */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:4px 0 18px}
+.podium .p{flex:1;max-width:108px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.podium .pav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;font-weight:900;font-size:17px;border:3px solid var(--bg);
+  box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.podium .one .pav{width:56px;height:56px;font-size:20px}
+.podium .plinth{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:center;
+  font-size:19px;font-weight:900;color:rgba(0,0,0,.55);border:2px solid rgba(0,0,0,.05);
+  border-bottom:0}
+.podium .one .plinth{height:78px;background:linear-gradient(180deg,var(--yellow),var(--orange))}
+.podium .two .plinth{height:60px;background:linear-gradient(180deg,#C7D6E3,#9AAEC0)}
+.podium .three .plinth{height:48px;background:linear-gradient(180deg,#E4B87F,#C68B45)}
+.podium .nm{font-size:12.5px;font-weight:800;max-width:100%;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.podium .xp{font-size:11px;font-weight:800;color:var(--text-3)}
+.delta{font-size:10.5px;font-weight:900;margin-left:6px}
+.delta.up{color:var(--green-dark)}
+.delta.down{color:var(--red-dark)}
+
 </style>
 </head>
 <body>
@@ -449,6 +469,7 @@ const KEY = 'hanbu.state.v1';
 const DEFAULT_STATE = {
   theme:'system', onboarded:false, authed:false, guest:false,
   name:'Learner', joined:new Date().toISOString().slice(0,10),
+  className:'Computer Science', classCode:'CS-S3',
   xp:0, streak:0, lastDay:null, goal:50, dailyXp:0,
   completed:{}, achievements:{}, sound:true, reminders:true,
   week:[0,0,0,0,0,0,0]                 // xp for the last seven days, today last
@@ -480,6 +501,7 @@ const ICO = {
   path:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 20c0-4 12-4 12-8s-6-4-6-8"/><circle cx="6" cy="20" r="1.6"/><circle cx="18" cy="4" r="1.6"/></svg>',
   stats:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>',
   user:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+  trophy:'<svg class="ico" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M12 14v4"/><path d="M8 21h8"/><path d="M9 18h6"/></svg>',
   close:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   back:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
   check:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 6"/></svg>',
@@ -524,6 +546,33 @@ function xpBurst(x, y, amount) {
   setTimeout(() => el.remove(), 950);
 }
 
+/* ---------------------------------------------------------------- class league */
+const CLASSMATES = [
+  { name:'Mei Lin',      xp:1240, up: 2 },
+  { name:'Arjun Patel',  xp:1120, up:-1 },
+  { name:'Sara Novak',   xp: 980, up: 3 },
+  { name:'Chen Wei',     xp: 875, up: 0 },
+  { name:'Fatima Zahra', xp: 760, up: 1 },
+  { name:'Ahmed Raza',   xp: 690, up: 0 },
+  { name:'Yuki Tanaka',  xp: 640, up: 4 },
+  { name:'Bilal Khan',   xp: 520, up:-2 },
+  { name:'Nina Petrova', xp: 455, up: 1 },
+  { name:'Omar Farid',   xp: 390, up: 0 },
+  { name:'Aisha Bello',  xp: 310, up: 2 },
+  { name:'Luca Rossi',   xp: 240, up:-1 }
+];
+const AVATAR_TONES = ['var(--blue)','var(--purple)','var(--orange)','var(--red)',
+                      'var(--green-dark)','var(--blue-dark)'];
+
+/* everyone in the class, plus you, ranked by XP */
+function standings() {
+  const me = { name: S.name || 'You', xp: S.xp, up: 0, me: true };
+  return CLASSMATES.concat([me])
+    .sort((a, b) => b.xp - a.xp)
+    .map((p, i) => Object.assign({}, p, { rank: i + 1 }));
+}
+const myRank = () => standings().find(r => r.me);
+
 /* ---------------------------------------------------------------- achievements model */
 const ACHIEVEMENTS = [
   { id:'first',   icon:'🌱', name:'First Steps',   sub:'Finish a lesson',        test:() => doneCount() >= 1 },
@@ -533,7 +582,8 @@ const ACHIEVEMENTS = [
   { id:'streak7', icon:'⚡', name:'Unstoppable',   sub:'Seven day streak',       test:() => S.streak >= 7 },
   { id:'xp100',   icon:'💎', name:'Collector',     sub:'Earn one hundred XP',    test:() => S.xp >= 100 },
   { id:'goal',    icon:'🎯', name:'Goal Getter',   sub:'Hit a daily goal',       test:() => S.dailyXp >= S.goal },
-  { id:'perfect', icon:'🌟', name:'Flawless',      sub:'A round with no mistakes',test:() => !!S.achievements.perfect }
+  { id:'perfect', icon:'🌟', name:'Flawless',      sub:'A round with no mistakes',test:() => !!S.achievements.perfect },
+  { id:'classTop',icon:'🏆', name:'Class Champion', sub:'Top three in your class', test:() => myRank().rank <= 3 }
 ];
 function checkAchievements() {
   let unlocked = [];
@@ -587,6 +637,11 @@ function screenOnboarding(step = 0) {
 function screenLogin() {
   return { nav:false, html:`<div class="screen no-nav" style="max-width:420px;margin:0 auto">
     ${topbar('Welcome back', 'onboarding')}
+    <div class="card" style="margin-bottom:18px;border-color:var(--blue);background:var(--blue-tint)">
+      <div class="eyebrow" style="color:var(--blue-dark)">Your class</div>
+      <div class="h3" style="margin-top:2px">${esc(S.className)}</div>
+      <div class="muted">Class code ${esc(S.classCode)} · ${CLASSMATES.length + 1} students competing</div>
+    </div>
     <div class="field"><label>Email</label>
       <input class="input" inputmode="email" placeholder="you@example.com" id="email"></div>
     <div class="field"><label>Password</label>
@@ -602,6 +657,11 @@ function screenSignup() {
     ${topbar('Create your account', 'login')}
     <div class="field"><label>Your name</label>
       <input class="input" placeholder="What should we call you?" id="name"></div>
+    <div class="field"><label>Class</label>
+      <input class="input" id="className" value="${esc(S.className)}"></div>
+    <div class="field"><label>Class code</label>
+      <input class="input" id="classCode" value="${esc(S.classCode)}"
+        placeholder="Ask your teacher"></div>
     <div class="field"><label>Email</label>
       <input class="input" inputmode="email" placeholder="you@example.com" id="email"></div>
     <div class="field"><label>Password</label>
@@ -628,7 +688,7 @@ function screenHome() {
   return { nav:true, tab:'home', html:`<div class="screen">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
       <div>
-        <div class="eyebrow">Good to see you</div>
+        <div class="eyebrow">${esc(S.className)}</div>
         <div class="h1">${esc(S.name)}</div>
       </div>
       <div style="display:flex;gap:8px">${streakPill()}${xpPill()}</div>
@@ -673,18 +733,83 @@ function screenHome() {
         <div class="muted">${Object.keys(S.achievements).length} of ${ACHIEVEMENTS.length} unlocked</div></button>
     </div>
 
-    <div class="h3" style="margin-bottom:10px">Leaderboard</div>
-    <div class="card" style="padding:8px 14px">
-      ${[['You', S.xp, true], ['Mei', Math.max(60, S.xp + 40)], ['Arjun', Math.max(40, S.xp - 30)], ['Sara', 120]]
-        .sort((a,b) => b[1] - a[1]).map((r, i) => `
-        <div class="board-row ${r[2] ? 'me' : ''}">
-          <span class="rank">${i + 1}</span>
-          <span class="avatar" style="background:${r[2] ? 'var(--green)' : 'var(--blue)'}">
-            ${esc(String(r[0])[0])}</span>
-          <span style="flex:1;font-weight:800">${esc(r[0])}</span>
-          <span class="muted">${r[1]} XP</span>
-        </div>`).join('')}
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div class="h3">Class league</div>
+      <button class="btn btn-ghost btn-sm" data-action="go" data-to="class">See all ›</button>
     </div>
+    ${classBoard(4)}
+  </div>` };
+}
+
+/* ---------------------------------------------------------------- class league screen */
+function classBoard(limit) {
+  const rows = standings();
+  const mine = rows.find(r => r.me);
+  const visible = limit ? rows.slice(0, limit).concat([mine]).filter((r, i, a) => a.indexOf(r) === i)
+                        : rows;
+  return `<div class="card" style="padding:8px 14px">${visible.map(r => `
+    <div class="board-row ${r.me ? 'me' : ''}">
+      <span class="rank">${r.rank}</span>
+      <span class="avatar" style="background:${r.me ? 'var(--green)' : AVATAR_TONES[r.rank % AVATAR_TONES.length]}">
+        ${esc(String(r.name)[0])}</span>
+      <span style="flex:1;font-weight:800">${esc(r.name)}${r.me ? ' (you)' : ''}</span>
+      <span class="muted">${r.xp} XP</span>
+      ${r.up ? `<span class="delta ${r.up > 0 ? 'up' : 'down'}">${r.up > 0 ? '▲' : '▼'}${Math.abs(r.up)}</span>` : ''}
+    </div>`).join('')}</div>`;
+}
+
+function screenClass() {
+  const rows = standings();
+  const mine = rows.find(r => r.me);
+  const ahead = rows[mine.rank - 2];
+  const totalXp = rows.reduce((a, r) => a + r.xp, 0);
+  const pod = (rank) => rows.find(r => r.rank === rank) || rows[rows.length - 1];
+
+  return { nav:true, tab:'class', html:`<div class="screen">
+    ${topbar('Class league', 'home')}
+    <div class="card" style="border-color:var(--blue);background:var(--blue-tint);margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:26px">🏫</span>
+        <div style="flex:1;min-width:0">
+          <div class="h2">${esc(S.className)}</div>
+          <div class="muted">${rows.length} students · class code ${esc(S.classCode)}</div>
+        </div>
+        <span class="pill pill-blue">${totalXp} XP</span>
+      </div>
+    </div>
+
+    <div class="podium">
+      ${[2, 1, 3].map(k => {
+        const r = pod(k);
+        const cls = k === 1 ? 'one' : k === 2 ? 'two' : 'three';
+        const tone = r.me ? 'var(--green)' : AVATAR_TONES[r.rank % AVATAR_TONES.length];
+        return `<div class="p ${cls}">
+          <div class="pav" style="background:${tone}">${esc(String(r.name)[0])}</div>
+          <div class="nm">${r.me ? 'You' : esc(String(r.name).split(' ')[0])}</div>
+          <div class="xp">${r.xp} XP</div>
+          <div class="plinth">${r.rank}</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div class="eyebrow">Your position</div>
+          <div class="h2" style="margin-top:2px">Rank ${mine.rank} of ${rows.length}</div>
+        </div>
+        <span class="pill pill-green">${mine.xp} XP</span>
+      </div>
+      ${ahead ? `<p class="muted" style="margin-top:8px">
+        ${ahead.xp - mine.xp + 1} XP to pass ${esc(ahead.name)}</p>
+        ${bar(mine.xp / ahead.xp * 100)}
+      ` : `<p class="muted" style="margin-top:8px">You are top of the class — keep it up!</p>`}
+    </div>
+
+    <div class="h3" style="margin-bottom:10px">All students</div>
+    ${classBoard(0)}
+    <button class="btn btn-primary btn-block" data-action="start-lesson" data-i="${nextLesson()}"
+      style="margin-top:16px">Earn XP for ${esc(S.className)}</button>
   </div>` };
 }
 
@@ -973,6 +1098,11 @@ function screenProfile() {
     </div>
 
     <div class="card" style="padding:6px 14px">
+      <div class="row" data-action="go" data-to="class">
+        <span style="font-size:20px">🏆</span>
+        <span class="row-main"><span class="h3">Class league</span>
+          <span class="row-sub">${esc(S.className)} · rank ${myRank().rank}</span></span>
+        <span class="chev">›</span></div>
       <div class="row" data-action="go" data-to="achievements">
         <span style="font-size:20px">🏅</span>
         <span class="row-main"><span class="h3">Achievements</span>
@@ -994,6 +1124,7 @@ function screenProfile() {
           <span class="row-sub">Theme, goals and reminders</span></span>
         <span class="chev">›</span></div>
     </div>
+    <button class="btn btn-block" style="margin-top:14px" data-action="logout">Log out</button>
   </div>` };
 }
 
@@ -1144,10 +1275,15 @@ function route() {
     case 'achievements':screen = screenAchievements(); break;
     case 'profile':     screen = screenProfile(); break;
     case 'settings':    screen = screenSettings(); break;
+    case 'class':       screen = screenClass(); break;
     case 'design':      screen = screenDesign(); break;
     case 'complete':    screen = screenComplete(); break;
     default:            screen = screenSplash();
   }
+
+  const gated = ['home','path','lesson','stats','achievements','profile','settings',
+                 'class','complete','design'];
+  if (gated.includes(name) && !S.authed && !S.guest) { go('login'); return; }
 
   document.getElementById('app').innerHTML = screen.html;
   renderNav(screen);
@@ -1166,7 +1302,7 @@ function renderNav(screen) {
   if (!screen.nav) { nav.innerHTML = ''; nav.style.display = 'none'; return; }
   nav.style.display = 'grid';
   const items = [
-    ['home','Home',ICO.home], ['path','Path',ICO.path],
+    ['home','Home',ICO.home], ['path','Path',ICO.path], ['class','Class',ICO.trophy],
     ['stats','Stats',ICO.stats], ['profile','Profile',ICO.user]
   ];
   nav.innerHTML = items.map(([key, label, ico]) =>
@@ -1211,8 +1347,11 @@ document.addEventListener('click', e => {
       if (!name || !name.value) { toast('Add your name first', 'err', '✋'); break; }
       if (!email || !email.value.includes('@')) { toast('That email looks off', 'err', '✋'); break; }
       if (!pass || pass.value.length < 8) { toast('Use at least eight characters', 'err', '✋'); break; }
-      S.name = name.value; S.authed = true; S.onboarded = true; S.guest = false;
-      save(); toast('Account created — 加油!', 'ok', '🎉'); go('home'); break;
+      S.name = name.value;
+      const cn = $('#className'); if (cn && cn.value) S.className = cn.value;
+      const cc = $('#classCode'); if (cc && cc.value) S.classCode = cc.value;
+      S.authed = true; S.onboarded = true; S.guest = false;
+      save(); toast('Joined ' + S.className + ' — 加油!', 'ok', '🎉'); go('home'); break;
     }
     case 'guest':
       S.guest = true; S.authed = true; S.onboarded = true; save();
@@ -1237,6 +1376,8 @@ document.addEventListener('click', e => {
       toast((k === 'sound' ? 'Sound' : 'Reminders') + (S[k] ? ' on' : ' off'), 'ok', '🔔');
       route(); break;
     }
+    case 'logout':
+      S.authed = false; S.guest = false; save(); go('login'); break;
     case 'browse':
       go('lesson?i=' + nextLesson()); break;
     case 'toast-demo':
