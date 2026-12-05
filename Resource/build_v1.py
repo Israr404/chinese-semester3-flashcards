@@ -341,12 +341,29 @@ def pos_of(note, cn):
 
 POS = {c["cn"]: pos_of(c["notes"], c["cn"]) for c in cards if c["type"] == "word"}
 
-lesson_buttons = "".join(
-    '<button class="lesson-btn" data-lesson="%s" data-name="%s" data-topic="%s">'
-    '<span class="ln cn%s">%s</span><span class="lt cn">%s</span></button>'
-    % (k, E(lesson_name[k]), E(topic),
-       " long" if len(lesson_name[k]) > 14 else "", E(lesson_name[k]), E(topic))
-    for k, topic, _n in LESSONS)
+# a coloured roundel per lesson, keyed to the first character of its topic
+BADGE_TINTS = [
+    ("#EAF9DC", "#58A700", "#A5ED6E"),   # green
+    ("#DDF4FF", "#1899D6", "#84D8FF"),   # blue
+    ("#F3E4FF", "#A568CC", "#E3B8FF"),   # purple
+    ("#FFF4CC", "#B58B00", "#FFD84D"),   # gold
+    ("#FFF0D9", "#C97400", "#FFD08A"),   # orange
+]
+
+def lesson_button(idx, k, topic):
+    bg, fg, line = BADGE_TINTS[idx % len(BADGE_TINTS)]
+    badge = topic[0] if topic else "课"
+    label_cls = "ln cn long" if len(lesson_name[k]) > 14 else "ln cn"
+    return ('<button class="lesson-btn" data-lesson="%s" data-name="%s" data-topic="%s">'
+            '<span class="lb cn" style="background:%s;color:%s;border-color:%s">%s</span>'
+            '<span class="ltext"><span class="%s">%s</span>'
+            '<span class="lt cn">%s</span></span>'
+            '<span class="chev">›</span></button>'
+            % (k, E(lesson_name[k]), E(topic), bg, fg, line, E(badge),
+               label_cls, E(lesson_name[k]), E(topic)))
+
+lesson_buttons = "".join(lesson_button(i, k, topic)
+                         for i, (k, topic, _n) in enumerate(LESSONS))
 
 pages = []
 for k, topic, _n in LESSONS:
