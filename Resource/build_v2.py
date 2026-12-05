@@ -220,7 +220,14 @@ path = os.path.join(ROOT, "chinese-lessons-app.html")
 with open(path, "w", encoding="utf-8", newline="\n") as f:
     f.write(out)
 
+# repo-root index.html is what GitHub Pages serves at the bare URL, so the newest
+# app is always the site entry point.
+index_path = os.path.join(PARENT, "index.html")
+with open(index_path, "w", encoding="utf-8", newline="\n") as f:
+    f.write(out)
+
 print("html:", len(out), "chars ->", path)
+print("entry:", len(out), "chars ->", index_path)
 print("lessons:", len(lessons),
       "| grammar:", sum(len(l["g"]) for l in lessons),
       "| words:", sum(len(l["c"]) for l in lessons),
