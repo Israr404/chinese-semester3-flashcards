@@ -12,15 +12,19 @@ PARENT = os.path.dirname(ROOT)
 DATA = os.path.join(ROOT, "data")
 
 # ---------------------------------------------------------------- lesson metadata
+# (file key, short description, display name)
+# 第二十五课–第二十九课 keep their course numbering; the later files come from the
+# Elementary Chinese book, so they are presented as Lesson One … Lesson Three
+# (words only — the build rejects digits in any label).
 LESSONS = [
-    ("25", "天气与比较"),
-    ("26", "菜与味道"),
-    ("27", "城市与气候"),
-    ("28", "秋天与计划"),
-    ("29", "打电话与过去的事"),
-    ("31", "购物与退货"),
-    ("32", "租房与搬家"),
-    ("34", "饭馆与点菜"),
+    ("25", "天气与比较 · Weather & comparison", "第二十五课"),
+    ("26", "菜与味道 · Food & taste", "第二十六课"),
+    ("27", "城市与气候 · Travel, cities & climate", "第二十七课"),
+    ("28", "秋天与计划 · Autumn, plans & cameras", "第二十八课"),
+    ("29", "打电话与过去的事 · Phone calls & past events", "第二十九课"),
+    ("31", "购物与退货 · Shopping & returns", "Elementary Chinese · Lesson One"),
+    ("32", "租房与搬家 · Renting & moving", "Elementary Chinese · Lesson Two"),
+    ("34", "饭馆与点菜 · Restaurants & ordering", "Elementary Chinese · Lesson Three"),
 ]
 
 CN_D = "零一二三四五六七八九"
@@ -104,7 +108,7 @@ def load(p):
         return json.load(f)
 
 cards = []
-for rm, _ in LESSONS:
+for rm, _t, _n in LESSONS:
     cards += load(os.path.join(PARENT, "Flashcards", "data", rm + ".json"))
 for c in cards:
     c.setdefault("type", "word")
@@ -119,7 +123,7 @@ def lesson_of(src):
     m = re.match(r"(\d+)-", src)
     return m.group(1) if m else None
 
-by_lesson = {k: {"grammar": [], "vocab": [], "reading": [], "cards": []} for k, _ in LESSONS}
+by_lesson = {k: {"grammar": [], "vocab": [], "reading": [], "cards": []} for k, _t, _n in LESSONS}
 for g in grammar:
     by_lesson[lesson_of(g["src"])]["grammar"].append(g)
 for c in cards:
@@ -130,13 +134,13 @@ for c in cards:
 for r in reading:
     by_lesson[lesson_of(r["src"])]["reading"].append(r)
 
-lesson_name = {k: "第" + cn_int(int(k)) + "课" for k, _ in LESSONS}
-lesson_topic = dict(LESSONS)
+lesson_name = {k: name for k, _topic, name in LESSONS}
+lesson_topic = {k: topic for k, topic, _name in LESSONS}
 
-n_g = sum(len(by_lesson[k]["grammar"]) for k, _ in LESSONS)
-n_v = sum(len(by_lesson[k]["vocab"]) for k, _ in LESSONS)
-n_r = sum(len(by_lesson[k]["reading"]) for k, _ in LESSONS)
-n_c = sum(len(by_lesson[k]["cards"]) for k, _ in LESSONS)
+n_g = sum(len(by_lesson[k]["grammar"]) for k, _t, _n in LESSONS)
+n_v = sum(len(by_lesson[k]["vocab"]) for k, _t, _n in LESSONS)
+n_r = sum(len(by_lesson[k]["reading"]) for k, _t, _n in LESSONS)
+n_c = sum(len(by_lesson[k]["cards"]) for k, _t, _n in LESSONS)
 
 # ---------------------------------------------------------------- markdown
 md = []
@@ -147,7 +151,7 @@ A("Built only from the course slides, lessons 第二十五课 onward, sequenced 
 A("## Lesson sequence detected\n")
 A("| Lesson | Topic | Grammar | Vocabulary | Reading | Flashcards |")
 A("|---|---|---|---|---|---|")
-for k, topic in LESSONS:
+for k, topic, _n in LESSONS:
     b = by_lesson[k]
     A("| %s | %s | %s | %s | %s | %s |"
       % (lesson_name[k], topic, cn_int(len(b["grammar"])), cn_int(len(b["vocab"])),
@@ -156,7 +160,7 @@ A("")
 A("---\n")
 
 A("## 第一部分 · 语法 GRAMMAR\n")
-for k, topic in LESSONS:
+for k, topic, _n in LESSONS:
     A("### %s · %s\n" % (lesson_name[k], topic))
     if not by_lesson[k]["grammar"]:
         A("*No grammar point in this lesson's slides.*\n")
@@ -173,7 +177,7 @@ for k, topic in LESSONS:
 
 A("---\n")
 A("## 第二部分 · 词汇 VOCABULARY\n")
-for k, topic in LESSONS:
+for k, topic, _n in LESSONS:
     A("### %s · %s — %s words\n" % (lesson_name[k], topic, cn_int(len(by_lesson[k]["vocab"]))))
     for c in by_lesson[k]["vocab"]:
         zh, py, en = c["ex"][0]
@@ -184,7 +188,7 @@ for k, topic in LESSONS:
 
 A("---\n")
 A("## 第三部分 · 阅读 READING\n")
-for k, topic in LESSONS:
+for k, topic, _n in LESSONS:
     A("### %s · %s\n" % (lesson_name[k], topic))
     for r in by_lesson[k]["reading"]:
         A("#### %s" % tx(r["title"], "cn"))
@@ -204,7 +208,7 @@ for k, topic in LESSONS:
 
 A("---\n")
 A("## 第四部分 · 闪卡 FLASHCARDS\n")
-for k, topic in LESSONS:
+for k, topic, _n in LESSONS:
     A("### %s · %s — %s cards\n"
       % (lesson_name[k], topic, cn_int(len(by_lesson[k]["cards"]))))
     for c in by_lesson[k]["cards"]:
@@ -227,7 +231,7 @@ A("| Vocabulary 词汇 | %s |" % cn_int(n_v))
 A("| Reading 阅读 | %s |" % cn_int(n_r))
 A("| Flashcards 闪卡 | %s |" % cn_int(n_c))
 A("")
-A("**Lesson sequence:** " + " → ".join(lesson_name[k] for k, _ in LESSONS))
+A("**Lesson sequence:** " + " → ".join(lesson_name[k] for k, _t, _n in LESSONS))
 A("")
 A("**Files skipped:** `30-1.md` and `30-2.md` — duplicates of `29-2.md` and `29-1.md` "
   "(same vocabulary and dialogues, already covered by 第二十九课). "
@@ -339,11 +343,13 @@ POS = {c["cn"]: pos_of(c["notes"], c["cn"]) for c in cards if c["type"] == "word
 
 lesson_buttons = "".join(
     '<button class="lesson-btn" data-lesson="%s" data-name="%s" data-topic="%s">'
-    '<span class="ln cn">%s</span><span class="lt cn">%s</span></button>'
-    % (k, E(lesson_name[k]), E(topic), E(lesson_name[k]), E(topic)) for k, topic in LESSONS)
+    '<span class="ln cn%s">%s</span><span class="lt cn">%s</span></button>'
+    % (k, E(lesson_name[k]), E(topic),
+       " long" if len(lesson_name[k]) > 14 else "", E(lesson_name[k]), E(topic))
+    for k, topic, _n in LESSONS)
 
 pages = []
-for k, topic in LESSONS:
+for k, topic, _n in LESSONS:
     b = by_lesson[k]
     g_body = "".join(g_html(g) for g in b["grammar"])
     v_body = "".join(v_html(c) for c in b["vocab"])
@@ -364,7 +370,7 @@ for k, topic in LESSONS:
 # ---- one page per section, covering every lesson in sequence ----
 def browse_page(kind, cn_label, en_label, pick):
     blocks = []
-    for k, topic in LESSONS:
+    for k, topic, _n in LESSONS:
         body = "".join(pick(by_lesson[k]))
         if not body:
             continue

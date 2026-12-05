@@ -11,14 +11,14 @@ DATA = os.path.join(ROOT, "data")
 
 # ---------------------------------------------------------------- lessons
 LESSONS = [
-    ("25", "天气与比较 · Weather & comparison"),
-    ("26", "菜与味道 · Food & taste"),
-    ("27", "城市与气候 · Travel, cities & climate"),
-    ("28", "秋天与计划 · Autumn, plans & cameras"),
-    ("29", "打电话与过去的事 · Phone calls and past events"),
-    ("31", "购物与退货 · Shopping & returns"),
-    ("32", "租房与搬家 · Renting & moving"),
-    ("34", "饭馆与点菜 · Restaurants & ordering"),
+    ("25", "天气与比较 · Weather & comparison", "第二十五课"),
+    ("26", "菜与味道 · Food & taste", "第二十六课"),
+    ("27", "城市与气候 · Travel, cities & climate", "第二十七课"),
+    ("28", "秋天与计划 · Autumn, plans & cameras", "第二十八课"),
+    ("29", "打电话与过去的事 · Phone calls and past events", "第二十九课"),
+    ("31", "购物与退货 · Shopping & returns", "Elementary Chinese · Lesson One"),
+    ("32", "租房与搬家 · Renting & moving", "Elementary Chinese · Lesson Two"),
+    ("34", "饭馆与点菜 · Restaurants & ordering", "Elementary Chinese · Lesson Three"),
 ]
 
 CN_D = "零一二三四五六七八九"
@@ -112,7 +112,7 @@ def load(p):
         return json.load(f)
 
 cards = []
-for rm, _ in LESSONS:
+for rm, _t, _n in LESSONS:
     cards += load(os.path.join(PARENT, "Flashcards", "data", rm + ".json"))
 for c in cards:
     c.setdefault("type", "word")
@@ -127,7 +127,7 @@ def lesson_of(src):
     m = re.match(r"(\d+)-", src)
     return m.group(1)
 
-by = {k: {"g": [], "c": [], "r": []} for k, _ in LESSONS}
+by = {k: {"g": [], "c": [], "r": []} for k, _t, _n in LESSONS}
 for g in grammar:
     by[lesson_of(g["src"])]["g"].append(g)
 for c in cards:
@@ -137,7 +137,7 @@ for r in reading:
 
 # ---------------------------------------------------------------- DATA
 lessons = []
-for key, desc in LESSONS:
+for key, desc, name in LESSONS:
     b = by[key]
     lesson_cards = []
     for c in b["c"]:
@@ -176,7 +176,7 @@ for key, desc in LESSONS:
         })
 
     lessons.append({
-        "n": "第" + cn_int(int(key)) + "课",
+        "n": name,
         "d": tx(desc, "cn"),
         "g": gs,
         "c": lesson_cards,

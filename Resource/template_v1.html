@@ -66,6 +66,7 @@
   }
   .lesson-btn:active{background:#ededf4;border-color:#d7d7e0}
   .lesson-btn .ln{font-size:19px;font-weight:750;letter-spacing:.5px}
+  .lesson-btn .ln.long{font-size:15px;letter-spacing:0;font-weight:700}
   .lesson-btn .lt{font-size:13px;color:var(--muted)}
 
   /* ---------- lesson view ---------- */
@@ -319,8 +320,8 @@
     });
     document.getElementById('lessonNow').textContent = name;
     document.getElementById('lessonTopic').textContent =
-      '· ' + (document.querySelector('.lesson-btn[data-lesson="' + n + '"]')
-              .getAttribute('data-topic') || '');
+      (document.querySelector('.lesson-btn[data-lesson="' + n + '"]')
+       .getAttribute('data-topic') || '');
     showView('lesson');
   }
 

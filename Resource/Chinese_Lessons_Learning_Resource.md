@@ -6,20 +6,20 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 
 | Lesson | Topic | Grammar | Vocabulary | Reading | Flashcards |
 |---|---|---|---|---|---|
-| 第二十五课 | 天气与比较 | 四 | 二十七 | 二 | 三十一 |
-| 第二十六课 | 菜与味道 | 五 | 十六 | 二 | 十九 |
-| 第二十七课 | 城市与气候 | 二 | 十九 | 二 | 二十一 |
-| 第二十八课 | 秋天与计划 | 一 | 二十三 | 二 | 二十四 |
-| 第二十九课 | 打电话与过去的事 | 四 | 二十八 | 三 | 三十 |
-| 第三十一课 | 购物与退货 | 三 | 二十八 | 二 | 三十一 |
-| 第三十二课 | 租房与搬家 | 二 | 二十七 | 二 | 二十九 |
-| 第三十四课 | 饭馆与点菜 | 三 | 二十八 | 二 | 三十一 |
+| 第二十五课 | 天气与比较 · Weather & comparison | 四 | 二十七 | 二 | 三十一 |
+| 第二十六课 | 菜与味道 · Food & taste | 五 | 十六 | 二 | 十九 |
+| 第二十七课 | 城市与气候 · Travel, cities & climate | 二 | 十九 | 二 | 二十一 |
+| 第二十八课 | 秋天与计划 · Autumn, plans & cameras | 一 | 二十三 | 二 | 二十四 |
+| 第二十九课 | 打电话与过去的事 · Phone calls & past events | 四 | 二十八 | 三 | 三十 |
+| Elementary Chinese · Lesson One | 购物与退货 · Shopping & returns | 三 | 二十八 | 二 | 三十一 |
+| Elementary Chinese · Lesson Two | 租房与搬家 · Renting & moving | 二 | 二十七 | 二 | 二十九 |
+| Elementary Chinese · Lesson Three | 饭馆与点菜 · Restaurants & ordering | 三 | 二十八 | 二 | 三十一 |
 
 ---
 
 ## 第一部分 · 语法 GRAMMAR
 
-### 第二十五课 · 天气与比较
+### 第二十五课 · 天气与比较 · Weather & comparison
 
 **比 — comparison**
 - **Structure:** `A + 比 + B + Adj.`
@@ -61,7 +61,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
     *Tā de Hànyǔ tǐng hǎo de.*
     → His Chinese is pretty good.
 
-### 第二十六课 · 菜与味道
+### 第二十六课 · 菜与味道 · Food & taste
 
 **没有 — 'not as … as'**
 - **Structure:** `A + 没有 + B + (这么/那么) + Adj.`
@@ -113,7 +113,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
     *Wǒ qǐng wǒ de péngyou chīfàn.*
     → I'll treat my friend to a meal.
 
-### 第二十七课 · 城市与气候
+### 第二十七课 · 城市与气候 · Travel, cities & climate
 
 **A 跟 B 一样 / 不一样**
 - **Structure:** `A + 跟 + B + 一样 / 不一样 (+ Adj.)`
@@ -135,7 +135,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
     *Dìtiězhàn lí zhèr yǒu wǔbǎi mǐ.*
     → The subway station is five hundred metres from here.
 
-### 第二十八课 · 秋天与计划
+### 第二十八课 · 秋天与计划 · Autumn, plans & cameras
 
 **要……了 — about to happen**
 - **Structure:** `要 + verb/Adj. + 了`
@@ -147,7 +147,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
     *Shān shang de shùyè yào hóng le.*
     → The leaves on the mountain are about to turn red.
 
-### 第二十九课 · 打电话与过去的事
+### 第二十九课 · 打电话与过去的事 · Phone calls & past events
 
 **了 — completed action**
 - **Structure:** `S + V + (O) + 了`
@@ -189,7 +189,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
     *Bìyè yǐhòu, wǒ dǎsuàn zài Zhōngguó gōngzuò.*
     → After graduation I plan to work in China.
 
-### 第三十一课 · 购物与退货
+### Elementary Chinese · Lesson One · 购物与退货 · Shopping & returns
 
 **V 了 V / V V — brief action**
 - **Structure:** `V + 了 + V；V + V`
@@ -221,7 +221,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
     *Néng chōukòngr péi wǒ qù kànkan ma?*
     → Could you find time to go with me to have a look?
 
-### 第三十二课 · 租房与搬家
+### Elementary Chinese · Lesson Two · 租房与搬家 · Renting & moving
 
 **V 了……就 V — as soon as**
 - **Structure:** `V + 了 + …… + 就 + V`
@@ -243,7 +243,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
     *Wǒ de sùshè suīrán hěn xiǎo, dànshì hěn shūfu.*
     → Although my dorm is small, it's very comfortable.
 
-### 第三十四课 · 饭馆与点菜
+### Elementary Chinese · Lesson Three · 饭馆与点菜 · Restaurants & ordering
 
 **又 vs 再 — again**
 - **Structure:** `又 + V (already happened)；再 + V (still to come)`
@@ -279,7 +279,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 
 ## 第二部分 · 词汇 VOCABULARY
 
-### 第二十五课 · 天气与比较 — 二十七 words
+### 第二十五课 · 天气与比较 · Weather & comparison — 二十七 words
 
 **冷** · lěng · *luhng* ·  · Today is very cold.
 > 今天很冷。 — *Jīntiān hěn lěng.* — Today is very cold.
@@ -363,7 +363,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 北京的秋天很凉快，不冷也不热。 — *Běijīng de qiūtiān hěn liángkuai, bù lěng yě bú rè.* — Beijing's autumn is cool — neither cold nor hot.
 
 
-### 第二十六课 · 菜与味道 — 十六 words
+### 第二十六课 · 菜与味道 · Food & taste — 十六 words
 
 **菜** · cài · *tsigh* ·  · I think Chinese food is delicious.
 > 我觉得中国菜很好吃。 — *Wǒ juéde Zhōngguó cài hěn hǎochī.* — I think Chinese food is delicious.
@@ -414,7 +414,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 我们国家的菜也有点儿辣。 — *Wǒmen guójiā de cài yě yǒudiǎn là.* — The food in our country is a little spicy too.
 
 
-### 第二十七课 · 城市与气候 — 十九 words
+### 第二十七课 · 城市与气候 · Travel, cities & climate — 十九 words
 
 **假期** · jiàqī · *jyah-chee* ·  · What are your plans for the holiday?
 > 假期你有什么打算？ — *Jiàqī nǐ yǒu shénme dǎsuàn?* — What are your plans for the holiday?
@@ -474,7 +474,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 我们现在学习普通话。 — *Wǒmen xiànzài xuéxí pǔtōnghuà.* — We are studying Standard Mandarin now.
 
 
-### 第二十八课 · 秋天与计划 — 二十三 words
+### 第二十八课 · 秋天与计划 · Autumn, plans & cameras — 二十三 words
 
 **火车** · huǒchē · *hwaw-chuh* ·  · I'm going to buy train tickets.
 > 我去买火车票。 — *Wǒ qù mǎi huǒchē piào.* — I'm going to buy train tickets.
@@ -546,7 +546,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 图书馆几点开门？ — *Túshūguǎn jǐ diǎn kāimén?* — What time does the library open?
 
 
-### 第二十九课 · 打电话与过去的事 — 二十八 words
+### 第二十九课 · 打电话与过去的事 · Phone calls & past events — 二十八 words
 
 **了** · le · *luh* ·  · Yesterday we went to the Great Wall.
 > 昨天我们去长城了。 — *Zuótiān wǒmen qù Chángchéng le.* — Yesterday we went to the Great Wall.
@@ -633,7 +633,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 你说错了，你再说一遍。 — *Nǐ shuō cuò le, nǐ zài shuō yí biàn.* — You said it wrong — say it again.
 
 
-### 第三十一课 · 购物与退货 — 二十八 words
+### Elementary Chinese · Lesson One · 购物与退货 · Shopping & returns — 二十八 words
 
 **小姐** · xiǎojiě · *shyow-jyeh* ·  · Miss, I bought this sweater here yesterday.
 > 小姐，昨天我在这里买了这件毛衣。 — *Xiǎojiě, zuótiān wǒ zài zhèli mǎi le zhè jiàn máoyī.* — Miss, I bought this sweater here yesterday.
@@ -720,7 +720,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 请问在哪儿交钱？ — *Qǐngwèn zài nǎr jiāo qián?* — Excuse me, where do I pay?
 
 
-### 第三十二课 · 租房与搬家 — 二十七 words
+### Elementary Chinese · Lesson Two · 租房与搬家 · Renting & moving — 二十七 words
 
 **就** · jiù · *jyoh* ·  · Right after class I went to the agency to look at apartments.
 > 我下了课就去中介公司看房子了。 — *Wǒ xià le kè jiù qù zhōngjiè gōngsī kàn fángzi le.* — Right after class I went to the agency to look at apartments.
@@ -804,7 +804,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 来北航以后，他认识了很多新朋友。 — *Lái Běiháng yǐhòu, tā rènshi le hěn duō xīn péngyou.* — Since coming to Beihang he has made many new friends.
 
 
-### 第三十四课 · 饭馆与点菜 — 二十八 words
+### Elementary Chinese · Lesson Three · 饭馆与点菜 · Restaurants & ordering — 二十八 words
 
 **又** · yòu · *yoh* ·  · He bought a piece of clothing yesterday, and today he bought another one again.
 > 昨天他买了一件衣服，今天他又买了一件衣服。 — *Zuótiān tā mǎi le yí jiàn yīfu, jīntiān tā yòu mǎi le yí jiàn yīfu.* — He bought a piece of clothing yesterday, and today he bought another one again.
@@ -895,7 +895,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 
 ## 第三部分 · 阅读 READING
 
-### 第二十五课 · 天气与比较
+### 第二十五课 · 天气与比较 · Weather & comparison
 
 #### 外边冷吗？
 *Dialogue · Key vocabulary:* 冷、比、气温、零下、级、风、预报、阴、穿
@@ -957,7 +957,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 - 他的家乡春天怎么样？
   *What is spring like in his hometown?*
 
-### 第二十六课 · 菜与味道
+### 第二十六课 · 菜与味道 · Food & taste
 
 #### 哪儿的菜最好吃？
 *Dialogue · Key vocabulary:* 菜、好吃、当然、辣、有名、比较、清淡、那么、油、尝、请客
@@ -1028,7 +1028,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 - 这段话说到了哪几种菜？
   *Which regional cuisines does this passage mention?*
 
-### 第二十七课 · 城市与气候
+### 第二十七课 · 城市与气候 · Travel, cities & climate
 
 #### 假期你有什么打算？
 *Dialogue · Key vocabulary:* 假期、打算、旅行、俩、一样、名胜古迹、想法、为什么、文化、中心、商业
@@ -1087,7 +1087,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 - 上海话跟北京话一样吗？
   *Is the Shanghai dialect the same as the Beijing dialect?*
 
-### 第二十八课 · 秋天与计划
+### 第二十八课 · 秋天与计划 · Autumn, plans & cameras
 
 #### 我去买火车票
 *Dialogue · Key vocabulary:* 火车、父母、放假、迟到、走、毕业、季节
@@ -1179,7 +1179,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 - 他们为什么快走？
   *Why do they need to hurry?*
 
-### 第二十九课 · 打电话与过去的事
+### 第二十九课 · 打电话与过去的事 · Phone calls & past events
 
 #### 今天下午你去哪儿了？
 *Dialogue · Key vocabulary:* 了、怎么、接、带、后天、建议、历史、博物馆、参观、同意、商量、对面、饭馆
@@ -1281,7 +1281,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 - 安妮跟张老师请假了没有？为什么？
   *Has Annie asked for leave? Why or why not?*
 
-### 第三十一课 · 购物与退货
+### Elementary Chinese · Lesson One · 购物与退货 · Shopping & returns
 
 #### 我试了试这件毛衣
 *Dialogue · Key vocabulary:* 小姐、这里、毛衣、售货员、式样、适合、几、出差、退、小票、钱包、跟、麻烦
@@ -1364,7 +1364,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 - 安妮买东西了没有？谁买了很多工艺品？
   *Did Annie buy anything? Who bought lots of handicrafts?*
 
-### 第三十二课 · 租房与搬家
+### Elementary Chinese · Lesson Two · 租房与搬家 · Renting & moving
 
 #### 我下了课就去看房子
 *Dialogue · Key vocabulary:* 就、走、中介、租、到期、套、满意、小区、电梯、看见、出租、广告、抽空、不见不散
@@ -1462,7 +1462,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 - 马丁租的房子环境怎么样？
   *What is the environment like where Martin rents?*
 
-### 第三十四课 · 饭馆与点菜
+### Elementary Chinese · Lesson Three · 饭馆与点菜 · Restaurants & ordering
 
 #### 我不想再吃食堂的菜了
 *Dialogue · Key vocabulary:* 又、累、无聊、顿、新、开、家、那里、味道、次、不过、AA制
@@ -1564,7 +1564,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 
 ## 第四部分 · 闪卡 FLASHCARDS
 
-### 第二十五课 · 天气与比较 — 三十一 cards
+### 第二十五课 · 天气与比较 · Weather & comparison — 三十一 cards
 
 **冷** · lěng · *luhng* · cold · *vocabulary*
 > 今天很冷。 — *Jīntiān hěn lěng.* — Today is very cold.
@@ -1690,7 +1690,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 你的衣服挺漂亮的。 — *Nǐ de yīfu tǐng piàoliang de.* — Your clothes are quite pretty.
 > 他的汉语挺好的。 — *Tā de Hànyǔ tǐng hǎo de.* — His Chinese is pretty good.
 
-### 第二十六课 · 菜与味道 — 十九 cards
+### 第二十六课 · 菜与味道 · Food & taste — 十九 cards
 
 **菜** · cài · *tsigh* · dish; vegetable; cuisine · *review*
 > 我觉得中国菜很好吃。 — *Wǒ juéde Zhōngguó cài hěn hǎochī.* — I think Chinese food is delicious.
@@ -1768,7 +1768,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 我想请你吃中国菜。 — *Wǒ xiǎng qǐng nǐ chī Zhōngguó cài.* — I'd like to treat you to Chinese food.
 > 我请你吃饭。 — *Wǒ qǐng nǐ chīfàn.* — I'll treat you to a meal.
 
-### 第二十七课 · 城市与气候 — 二十一 cards
+### 第二十七课 · 城市与气候 · Travel, cities & climate — 二十一 cards
 
 **假期** · jiàqī · *jyah-chee* · holiday, vacation · *review*
 > 假期你有什么打算？ — *Jiàqī nǐ yǒu shénme dǎsuàn?* — What are your plans for the holiday?
@@ -1854,7 +1854,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 我家离超市很近。 — *Wǒ jiā lí chāoshì hěn jìn.* — My home is very close to the supermarket.
 > 地铁站离这儿有 五百 米。 — *Dìtiězhàn lí zhèr yǒu wǔbǎi mǐ.* — The subway station is five hundred metres from here.
 
-### 第二十八课 · 秋天与计划 — 二十四 cards
+### 第二十八课 · 秋天与计划 · Autumn, plans & cameras — 二十四 cards
 
 **火车** · huǒchē · *hwaw-chuh* · train · *review*
 > 我去买火车票。 — *Wǒ qù mǎi huǒchē piào.* — I'm going to buy train tickets.
@@ -1952,7 +1952,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 天阴了，要下雨了。 — *Tiān yīn le, yào xià yǔ le.* — The sky has clouded over — it's about to rain.
 > 山上的树叶要红了。 — *Shān shang de shùyè yào hóng le.* — The leaves on the mountain are about to turn red.
 
-### 第二十九课 · 打电话与过去的事 — 三十 cards
+### 第二十九课 · 打电话与过去的事 · Phone calls & past events — 三十 cards
 
 **了** · le · *luh* · (particle) action completed / change of state · *review*
 > 昨天我们去长城了。 — *Zuótiān wǒmen qù Chángchéng le.* — Yesterday we went to the Great Wall.
@@ -2074,7 +2074,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 我还没毕业呢，明年毕业。 — *Wǒ hái méi bìyè ne, míngnián bìyè.* — I haven't graduated yet — I graduate next year.
 > 他出去了，还没回来呢。 — *Tā chūqù le, hái méi huílai ne.* — He's gone out and hasn't come back yet.
 
-### 第三十一课 · 购物与退货 — 三十一 cards
+### Elementary Chinese · Lesson One · 购物与退货 · Shopping & returns — 三十一 cards
 
 **小姐** · xiǎojiě · *shyow-jyeh* · miss, young lady · *vocabulary*
 > 小姐，昨天我在这里买了这件毛衣。 — *Xiǎojiě, zuótiān wǒ zài zhèli mǎi le zhè jiàn máoyī.* — Miss, I bought this sweater here yesterday.
@@ -2200,7 +2200,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 我回家试了试，觉得有点儿肥，能不能换一件中号的？ — *Wǒ huíjiā shì le shì, juéde yǒudiǎn féi, néng bu néng huàn yí jiàn zhōnghào de?* — I tried it at home and it's a bit big — could I exchange it for a medium?
 > 能抽空儿陪我去看看吗？ — *Néng chōukòngr péi wǒ qù kànkan ma?* — Could you find time to go with me to have a look?
 
-### 第三十二课 · 租房与搬家 — 二十九 cards
+### Elementary Chinese · Lesson Two · 租房与搬家 · Renting & moving — 二十九 cards
 
 **就** · jiù · *jyoh* · at once, right away; then · *review*
 > 我下了课就去中介公司看房子了。 — *Wǒ xià le kè jiù qù zhōngjiè gōngsī kàn fángzi le.* — Right after class I went to the agency to look at apartments.
@@ -2318,7 +2318,7 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 > 这件衣服虽然很漂亮，但是不适合我。 — *Zhè jiàn yīfu suīrán hěn piàoliang, dànshì bù shìhé wǒ.* — Although this clothing is pretty, it doesn't suit me.
 > 我的宿舍虽然很小，但是很舒服。 — *Wǒ de sùshè suīrán hěn xiǎo, dànshì hěn shūfu.* — Although my dorm is small, it's very comfortable.
 
-### 第三十四课 · 饭馆与点菜 — 三十一 cards
+### Elementary Chinese · Lesson Three · 饭馆与点菜 · Restaurants & ordering — 三十一 cards
 
 **又** · yòu · *yoh* · again (for a repeat that already happened) · *review*
 > 昨天他买了一件衣服，今天他又买了一件衣服。 — *Zuótiān tā mǎi le yí jiàn yīfu, jīntiān tā yòu mǎi le yí jiàn yīfu.* — He bought a piece of clothing yesterday, and today he bought another one again.
@@ -2455,6 +2455,6 @@ Built only from the course slides, lessons 第二十五课 onward, sequenced by 
 | Reading 阅读 | 十七 |
 | Flashcards 闪卡 | 二百十六 |
 
-**Lesson sequence:** 第二十五课 → 第二十六课 → 第二十七课 → 第二十八课 → 第二十九课 → 第三十一课 → 第三十二课 → 第三十四课
+**Lesson sequence:** 第二十五课 → 第二十六课 → 第二十七课 → 第二十八课 → 第二十九课 → Elementary Chinese · Lesson One → Elementary Chinese · Lesson Two → Elementary Chinese · Lesson Three
 
 **Files skipped:** `30-1.md` and `30-2.md` — duplicates of `29-2.md` and `29-1.md` (same vocabulary and dialogues, already covered by 第二十九课). No file with usable Chinese was left out, and every file's lesson number was determinable from its name.
