@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="description" content="Chinese course study app: grammar, vocabulary, reading and flip-card practice, lesson by lesson.">
+<title>Chinese Course — Learning Resource</title>
+<style>
+  :root{
+    --ink:#1a1a2e; --accent:#e94560; --bg:#f7f7f7;
+    --line:#e4e4ec; --muted:#6b7080; --soft:#f0f0f5; --r:12px;
+    --ok:#1f9d55; --ok-bg:#f1faf4; --no:#c93c3c; --no-bg:#fdf2f2;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,
+      "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+  }
+  .cn{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",sans-serif}
+
+  header.app{background:var(--header,#1a1a2e);color:#fff;padding:16px;display:flex;align-items:center;gap:14px}
+  header.app .logo{flex:none;line-height:0}
+  header.app h1{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px}
+  header.app p{margin:3px 0 0;font-size:12px;color:#b7bbcd}
+
+  main{max-width:720px;margin:0 auto;padding:18px 16px 44px}
+  .view{display:none}
+  .view.active{display:block}
+  .eyebrow{margin:0 0 4px;font-size:19px;font-weight:750;letter-spacing:-.2px}
+  .sub{margin:0 0 16px;font-size:13px;color:var(--muted)}
+
+  /* one button component, used everywhere */
+  .btn{
+    min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;line-height:1.2;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .12s ease,border-color .12s ease,color .12s ease;
+  }
+  .btn:active{background:#ededf4;border-color:#d7d7e0}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:active{background:#cf3450;border-color:#cf3450}
+  .btn.wide{width:100%}
+  .btn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* home */
+  .lesson-list{display:flex;flex-direction:column;gap:10px}
+  .lesson-btn{
+    width:100%;min-height:68px;border:1px solid var(--line);border-radius:var(--r);
+    background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;
+    padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;
+    -webkit-tap-highlight-color:transparent;transition:background .12s ease,border-color .12s ease;
+  }
+  .lesson-btn:active{background:#ededf4;border-color:#d7d7e0}
+  .lesson-btn .ln{font-size:19px;font-weight:750;letter-spacing:.5px}
+  .lesson-btn .ld{font-size:13px;color:var(--muted)}
+
+  /* lesson chrome */
+  .lesson-bar{position:sticky;top:0;z-index:6;background:var(--bg);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 12px}
+  .lesson-bar .now{font-size:14.5px;font-weight:700;letter-spacing:.3px}
+  .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+  .tabs .btn{width:100%}
+
+  /* accordion (grammar + vocabulary share this) */
+  .item{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    margin-bottom:10px;overflow:hidden}
+  .row{
+    width:100%;min-height:56px;padding:14px 16px;border:0;background:#fff;color:var(--ink);
+    font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;
+    justify-content:space-between;gap:12px;-webkit-tap-highlight-color:transparent;
+    transition:background .12s ease;
+  }
+  .row:active{background:#f6f6fa}
+  .row .t{font-size:15px;font-weight:650;line-height:1.35}
+  .row .t.big.cn{font-size:26px;letter-spacing:1px}
+  .row .chev{flex:none;font-size:12px;color:var(--muted);transition:transform .16s ease}
+  .item.open .chev{transform:rotate(180deg)}
+  .panel{display:none;padding:0 16px 16px;border-top:1px solid var(--soft)}
+  .item.open .panel{display:block}
+
+  .struct{margin:12px 0 8px;font-size:12.5px;color:#33384d;border-left:2px solid var(--accent);
+    padding:2px 0 2px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    overflow-x:auto}
+  .expl{margin:6px 0 10px;font-size:13px;color:var(--muted)}
+  .ex{padding:9px 0;border-top:1px solid var(--soft)}
+  .ex:first-of-type{border-top:0}
+  .zh{margin:0;font-size:16px;font-weight:650;line-height:1.6}
+  .py{margin:3px 0 0;font-size:13px;color:var(--accent);font-style:italic}
+  .pron{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-style:italic}
+  .en{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .meta{margin:6px 0 0;font-size:13.5px}
+  .meta b{color:var(--accent);font-weight:700}
+  .tag{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px;white-space:nowrap}
+  .tag.star{color:var(--accent);border-color:#f6c3cc}
+
+  /* reading */
+  .passage{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;
+    margin-bottom:12px}
+  .passage h3{margin:0 0 2px;font-size:16px}
+  .passage .kind{margin:0 0 10px;font-size:12px;color:var(--muted)}
+  .line{width:100%;min-height:48px;text-align:left;background:none;border:0;border-top:1px solid var(--soft);
+    padding:10px 0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .line:first-of-type{border-top:0}
+  .line:active{background:#fafafc}
+  .line .who{display:block;font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:2px}
+  .line .lp,.line .le{display:none}
+  .line.open .lp,.line.open .le{display:block}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:12px;
+    border-top:1px solid var(--soft)}
+  .chips span{font-size:12px;color:#33384d;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+  .qs{margin-top:12px;padding-top:12px;border-top:1px solid var(--soft)}
+  .qs h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--muted)}
+  .qs ol{list-style:none;margin:0;padding:0}
+  .qs li{font-size:13.5px;margin-bottom:7px}
+  .qs li em{display:block;color:var(--muted);font-size:12.5px;font-style:normal}
+
+  /* flashcards */
+  .fc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .fc-prog{flex:1;height:8px;background:#e9e9f0;border-radius:99px;overflow:hidden}
+  .fc-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+  .fc-count{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .fc-card{
+    width:100%;min-height:240px;border:1px solid var(--line);border-radius:var(--r);
+    background:#fff;padding:24px 18px;text-align:center;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;
+    transition:background .12s ease,border-color .12s ease;
+  }
+  .fc-card:active{background:#fafafc}
+  .fc-card .word{margin:0;font-size:44px;font-weight:800;letter-spacing:2px;line-height:1.2}
+  .fc-card .word.long{font-size:24px;letter-spacing:0;line-height:1.4}
+  .fc-card .hint{margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .fc-back{display:none;width:100%;margin-top:10px}
+  .fc-card.flipped .fc-back{display:block}
+  .fc-card.flipped .hint{display:none}
+  .fc-card .fc-py{margin:0;font-size:18px;font-weight:700;color:var(--accent)}
+  .fc-card .fc-pron{margin:0;font-size:12.5px;color:var(--muted);font-style:italic}
+  .fc-card .fc-en{margin:6px 0 0;font-size:15px;font-weight:600}
+  .fc-card .fc-ex{margin-top:12px;padding-top:12px;border-top:1px solid var(--soft);text-align:left}
+  .fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .fc-actions .btn{width:100%;min-height:48px}
+  .fc-actions[hidden]{display:none}
+  .feedback{display:none;margin-top:12px;border:1px solid var(--line);border-radius:var(--r);
+    background:#fff;padding:14px 16px;text-align:center}
+  .feedback.show{display:block}
+  .feedback .emoji{font-size:30px;line-height:1}
+  .feedback .msg{margin:6px 0 0;font-size:14.5px;font-weight:700}
+  .feedback .tip{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+  .feedback.ok .msg{color:var(--ok)}
+  .feedback.no .msg{color:var(--no)}
+  .result{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:22px 18px;text-align:center}
+  .result h3{margin:0 0 6px;font-size:18px}
+  .result .score{margin:0 0 4px;font-size:15px;font-weight:700}
+  .result .note{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .result .btn{margin:4px 4px 0}
+  .empty{padding:16px;border:1px dashed var(--line);border-radius:var(--r);
+    color:var(--muted);font-size:13px;text-align:center}
+
+  footer.app{padding:8px 16px 34px;color:var(--muted);font-size:11.5px;text-align:center}
+
+  @media (max-width:420px){
+    .fc-card .word{font-size:38px}
+  }
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="logo"><svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#1a1a2e" stroke="#e94560" stroke-width="3"/><text x="32" y="30" font-family="serif" font-size="22" fill="#e94560" text-anchor="middle" font-weight="bold">汉</text><text x="32" y="50" font-family="sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">BEIHANG</text></svg></div>
+  <div>
+    <h1>Chinese Course — Learning Resource</h1>
+    <p>语法 · 词汇 · 阅读 · 闪卡</p>
+  </div>
+</header>
+
+<main>
+  <section class="view active" id="home">
+    <p class="eyebrow">课程 Lessons</p>
+    <p class="sub">Choose a lesson to study</p>
+    <div class="lesson-list" id="lessonList"></div>
+  </section>
+
+  <section class="view" id="lesson">
+    <div class="lesson-bar">
+      <button class="btn" id="backHome" type="button">← 返回</button>
+      <span class="now cn" id="lessonNow"></span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="sectionBody"></div>
+  </section>
+</main>
+
+<footer class="app">Content taken only from the Chinese course slides, lessons 第二十五课 onward.</footer>
+
+<script>
+const DATA = __DATA__;
+
+/* ---------- helpers ---------- */
+const CN = ['零','一','二','三','四','五','六','七','八','九'];
+function cn(n){
+  if (n < 10) return CN[n];
+  if (n < 20) return '十' + (n % 10 ? CN[n % 10] : '');
+  if (n < 100) {
+    const t = Math.floor(n / 10), o = n % 10;
+    return CN[t] + '十' + (o ? CN[o] : '');
+  }
+  return '多';
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+const SECTIONS = [
+  {k:'g', cnLabel:'语法', enLabel:'Grammar'},
+  {k:'v', cnLabel:'词汇', enLabel:'Vocabulary'},
+  {k:'r', cnLabel:'阅读', enLabel:'Reading'},
+  {k:'f', cnLabel:'闪卡', enLabel:'Flashcards'}
+];
+
+let curLesson = null;
+let curTab = 'g';
+const flash = {deck:[], i:0, score:0, flipped:false, locked:false};
+
+/* ---------- home ---------- */
+function renderHome(){
+  document.getElementById('lessonList').innerHTML = DATA.lessons.map((l, i) =>
+    '<button class="lesson-btn" type="button" data-lesson="' + i + '">' +
+      '<span class="ln cn">' + esc(l.n) + '</span>' +
+      '<span class="ld">' + esc(l.d) + '</span>' +
+    '</button>').join('');
+}
+
+function show(view){
+  document.getElementById('home').classList.toggle('active', view === 'home');
+  document.getElementById('lesson').classList.toggle('active', view === 'lesson');
+  window.scrollTo(0, 0);
+}
+
+/* ---------- lesson ---------- */
+function openLesson(i){
+  curLesson = DATA.lessons[i];
+  curTab = 'g';
+  renderTabs();
+  renderSection();
+  show('lesson');
+}
+
+function secLabel(){
+  const s = SECTIONS.find(x => x.k === curTab);
+  return s.cnLabel + ' ' + s.enLabel;
+}
+
+function renderTabs(){
+  document.getElementById('lessonNow').textContent = curLesson.n + ' · ' + secLabel();
+  document.getElementById('tabs').innerHTML = SECTIONS.map(s =>
+    '<button class="btn" type="button" data-tab="' + s.k + '" aria-selected="' +
+    (s.k === curTab) + '">' + s.cnLabel + ' ' + s.enLabel + '</button>').join('');
+}
+
+function renderSection(){
+  const body = document.getElementById('sectionBody');
+  let inner = '';
+  if (curTab === 'g') inner = grammarHtml(curLesson);
+  if (curTab === 'v') inner = vocabHtml(curLesson);
+  if (curTab === 'r') inner = readingHtml(curLesson);
+  if (curTab === 'f') inner = flashHtml(curLesson);
+  body.innerHTML = inner;
+  if (curTab === 'f') mountFlash(curLesson);
+}
+
+/* ---------- grammar (tap to expand) ---------- */
+function grammarHtml(l){
+  if (!l.g.length) return '<div class="empty">此课没有语法点 No grammar point in this lesson</div>';
+  return l.g.map((g, i) =>
+    '<div class="item" data-item>' +
+      '<button class="row" type="button" data-toggle="' + i + '">' +
+        '<span class="t">' + esc(g.p) + '</span><span class="chev">▾</span>' +
+      '</button>' +
+      '<div class="panel">' +
+        '<p class="struct">' + esc(g.s) + '</p>' +
+        '<p class="expl">' + esc(g.x) + '</p>' +
+        g.e.map(ex =>
+          '<div class="ex"><p class="zh cn">' + esc(ex[0]) + '</p>' +
+          '<p class="py">' + esc(ex[1]) + '</p>' +
+          '<p class="en">' + esc(ex[2]) + '</p></div>').join('') +
+      '</div>' +
+    '</div>').join('');
+}
+
+/* ---------- vocabulary (tap a word to reveal) ---------- */
+function vocabHtml(l){
+  const words = l.c.filter(w => w.t !== 'pattern');
+  if (!words.length) return '<div class="empty">此课没有生词 No vocabulary in this lesson</div>';
+  return words.map((w, i) =>
+    '<div class="item" data-item>' +
+      '<button class="row" type="button" data-toggle="' + i + '">' +
+        '<span class="t big cn">' + esc(w.c) + '</span>' +
+        '<span class="chev">▾</span>' +
+      '</button>' +
+      '<div class="panel">' +
+        '<p class="py">' + esc(w.p) + '</p>' +
+        '<p class="pron">' + esc(w.r) + '</p>' +
+        '<p class="meta">' + (w.k ? '<b>' + esc(w.k) + '</b> ' : '') + esc(w.m) +
+          (w.h ? ' <span class="tag star">★</span>' : '') + '</p>' +
+        '<div class="ex" style="border-top:1px solid var(--soft);margin-top:10px;padding-top:10px">' +
+          '<p class="zh cn">' + esc(w.e[0]) + '</p>' +
+          '<p class="py">' + esc(w.e[1]) + '</p>' +
+          '<p class="en">' + esc(w.e[2]) + '</p>' +
+        '</div>' +
+      '</div>' +
+    '</div>').join('');
+}
+
+/* ---------- reading (tap each line) ---------- */
+function readingHtml(l){
+  if (!l.r.length) return '<div class="empty">此课没有课文 No passage in this lesson</div>';
+  return l.r.map(p =>
+    '<div class="passage">' +
+      '<h3 class="cn">' + esc(p.t) + '</h3>' +
+      '<p class="kind">' + esc(p.k) + ' · 轻点每行显示拼音 Tap a line for pinyin</p>' +
+      p.l.map((ln, j) =>
+        '<button class="line" type="button" data-line="' + j + '">' +
+          (ln[0] ? '<span class="who cn">' + esc(ln[0]) + '</span>' : '') +
+          '<span class="zh cn">' + esc(ln[1]) + '</span>' +
+          '<span class="lp py">' + esc(ln[2]) + '</span>' +
+          '<span class="le en">' + esc(ln[3]) + '</span>' +
+        '</button>').join('') +
+      '<div class="chips">' + p.v.map(v => '<span class="cn">' + esc(v) + '</span>').join('') + '</div>' +
+      '<div class="qs"><h4>Comprehension</h4><ol>' +
+        p.q.map((q, i) => '<li class="cn">' + cn(i + 1) + '、' + esc(q[0]) +
+          '<em>' + esc(q[1]) + '</em></li>').join('') +
+      '</ol></div>' +
+    '</div>').join('');
+}
+
+/* ---------- flashcards ---------- */
+function flashHtml(l){
+  const n = l.c.length;
+  if (!n) return '<div class="empty">此课没有闪卡 No card in this lesson</div>';
+  return '<div class="fc-top">' +
+           '<div class="fc-prog"><i id="fcBar"></i></div>' +
+           '<span class="fc-count" id="fcCount">第' + cn(1) + '张 · 共' + cn(n) + '张</span>' +
+         '</div>' +
+         '<button class="fc-card" type="button" id="fcCard">' +
+           '<p class="word cn" id="fcWord"></p>' +
+           '<span class="hint" id="fcHint">轻点卡片查看答案</span>' +
+           '<div class="fc-back">' +
+             '<p class="fc-py" id="fcPy"></p>' +
+             '<p class="fc-pron" id="fcPron"></p>' +
+             '<p class="fc-en" id="fcEn"></p>' +
+             '<div class="fc-ex">' +
+               '<p class="zh cn" id="fcZh"></p>' +
+               '<p class="py" id="fcExPy"></p>' +
+               '<p class="en" id="fcExEn"></p>' +
+             '</div>' +
+           '</div>' +
+         '</button>' +
+         '<div class="fc-actions" id="fcActions" hidden>' +
+           '<button class="btn primary" type="button" id="btnRight">正确 Correct</button>' +
+           '<button class="btn" type="button" id="btnWrong">错误 Wrong</button>' +
+         '</div>' +
+         '<div class="feedback" id="fcFeedback">' +
+           '<div class="emoji" id="fbEmoji"></div>' +
+           '<p class="msg" id="fbMsg"></p>' +
+           '<p class="tip" id="fbTip"></p>' +
+         '</div>';
+}
+
+function mountFlash(l){
+  flash.deck = l.c.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(10, l.c.length));
+  flash.i = 0; flash.score = 0;
+  paintCard();
+  document.getElementById('fcCard').addEventListener('click', flipCard);
+  document.getElementById('btnRight').addEventListener('click', () => grade(true));
+  document.getElementById('btnWrong').addEventListener('click', () => grade(false));
+}
+
+function paintCard(){
+  const c = flash.deck[flash.i];
+  const total = flash.deck.length;
+  const card = document.getElementById('fcCard');
+
+  document.getElementById('fcBar').style.width = (flash.i / total * 100) + '%';
+  document.getElementById('fcCount').textContent =
+    '第' + cn(flash.i + 1) + '张 · 共' + cn(total) + '张';
+
+  const word = document.getElementById('fcWord');
+  word.textContent = c.c;
+  word.className = 'word cn' + (c.c.length > 6 ? ' long' : '');
+  document.getElementById('fcPy').textContent = c.p;
+  document.getElementById('fcPron').textContent = c.r;
+  document.getElementById('fcEn').textContent = c.m;
+  document.getElementById('fcZh').textContent = c.e[0];
+  document.getElementById('fcExPy').textContent = c.e[1];
+  document.getElementById('fcExEn').textContent = c.e[2];
+
+  card.classList.remove('flipped');
+  document.getElementById('fcActions').hidden = true;
+  document.getElementById('fcFeedback').className = 'feedback';
+  flash.flipped = false;
+  flash.locked = false;
+}
+
+function flipCard(){
+  if (flash.flipped || flash.locked) return;
+  flash.flipped = true;
+  document.getElementById('fcCard').classList.add('flipped');
+  document.getElementById('fcActions').hidden = false;
+}
+
+function grade(correct){
+  if (!flash.flipped || flash.locked) return;
+  flash.locked = true;
+  if (correct) flash.score++;
+
+  const fb = document.getElementById('fcFeedback');
+  fb.className = 'feedback show ' + (correct ? 'ok' : 'no');
+  document.getElementById('fbEmoji').textContent = correct ? '🎉' : '😢';
+  document.getElementById('fbMsg').textContent = correct ? 'Correct! 加油！' : '还差一点 Not quite';
+  document.getElementById('fbTip').textContent = correct
+    ? '继续这样记，下一张马上来'
+    : '别灰心，再看一眼这个句子就记住了';
+  document.getElementById('fcActions').hidden = true;
+
+  const last = flash.i === flash.deck.length - 1;
+  setTimeout(() => {
+    if (last) { finishFlash(); } else { flash.i++; paintCard(); }
+  }, 1200);
+}
+
+function finishFlash(){
+  const total = flash.deck.length, score = flash.score;
+  const ratio = score / total;
+  const note = ratio >= 0.8 ? '太棒了！Keep it going.'
+             : ratio >= 0.5 ? '不错！再来一轮就记住了。'
+             : '继续加油！先读一遍本课课文再试。';
+  document.getElementById('sectionBody').innerHTML =
+    '<div class="result"><h3>本轮完成 Round Complete</h3>' +
+    '<p class="score">答对 ' + cn(score) + ' / 共 ' + cn(total) + ' 张</p>' +
+    '<p class="note">' + note + '</p>' +
+    '<button class="btn primary" type="button" data-again="1">再练一次 Again</button>' +
+    '<button class="btn" type="button" data-back="1">返回 Back</button></div>';
+  document.querySelectorAll('[data-again]').forEach(b =>
+    b.addEventListener('click', () => renderSection()));
+}
+
+/* ---------- events ---------- */
+document.getElementById('lessonList').addEventListener('click', e => {
+  const b = e.target.closest('.lesson-btn');
+  if (b) openLesson(+b.getAttribute('data-lesson'));
+});
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]');
+  if (!b) return;
+  curTab = b.getAttribute('data-tab');
+  renderTabs();
+  renderSection();
+  window.scrollTo(0, 0);
+});
+
+document.getElementById('backHome').addEventListener('click', () => show('home'));
+
+document.getElementById('lesson').addEventListener('click', e => {
+  if (e.target.closest('[data-back]')) { show('home'); return; }
+
+  const row = e.target.closest('[data-toggle]');
+  if (row) {
+    const item = row.closest('.item');
+    const open = item.classList.contains('open');
+    document.querySelectorAll('#sectionBody .item').forEach(it => it.classList.remove('open'));
+    if (!open) item.classList.add('open');
+    return;
+  }
+
+  const line = e.target.closest('.line');
+  if (line) { line.classList.toggle('open'); }
+});
+
+renderHome();
+</script>
+</body>
+</html>
