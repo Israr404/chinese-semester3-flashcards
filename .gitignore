@@ -1,0 +1,14 @@
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+
+# Python
+__pycache__/
+*.pyc
+
+# Large lecture binaries — uncomment the lines below if you decide NOT to track them
+# *.pptx
+# *.pdf
+# *.zip

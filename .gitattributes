@@ -1,0 +1,8 @@
+# Normalise line endings so the repo is clean on GitHub and on Windows
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pptx binary
+*.pdf binary
+*.zip binary

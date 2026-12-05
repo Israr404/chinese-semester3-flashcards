@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese Flashcards · Lessons 25–34</title>
+<style>
+  :root{
+    --bg1:#0f172a; --bg2:#1e293b;
+    --card:#ffffff; --ink:#111827; --muted:#6b7280;
+    --accent:#4f46e5; --accent2:#0891b2;
+    --gold:#b45309; --line:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:radial-gradient(1200px 600px at 20% -10%, #312e81 0%, transparent 55%),
+               radial-gradient(900px 500px at 110% 10%, #0e7490 0%, transparent 50%),
+               linear-gradient(160deg,var(--bg1),var(--bg2));
+    color:#e5e7eb;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,
+                "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    padding:22px 16px 60px;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{text-align:center;margin-bottom:18px}
+  h1{font-size:clamp(19px,3.4vw,26px);margin:0 0 6px;font-weight:700;letter-spacing:.2px}
+  .sub{font-size:13px;color:#a5b4fc}
+  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+        padding:5px 11px;border-radius:999px;font-size:12px;color:#cbd5e1}
+  .pill b{color:#fff}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:16px 0}
+  select,button{font:inherit;font-size:13.5px;border-radius:10px;cursor:pointer;transition:.15s}
+  select{background:rgba(255,255,255,.1);color:#e5e7eb;border:1px solid rgba(255,255,255,.18);
+         padding:8px 10px;outline:none}
+  select option{color:#111827}
+  button{background:rgba(255,255,255,.1);color:#e5e7eb;border:1px solid rgba(255,255,255,.18);
+         padding:8px 13px}
+  button:hover{background:rgba(255,255,255,.18)}
+  button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;
+                 padding:11px 20px;font-size:14.5px;box-shadow:0 8px 22px -8px var(--accent)}
+  button.primary:hover{filter:brightness(1.08)}
+
+  .card-shell{perspective:1600px;margin-top:6px}
+  .card{
+    background:var(--card);color:var(--ink);border-radius:20px;
+    padding:26px 26px 24px;min-height:340px;
+    box-shadow:0 26px 60px -22px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
+    display:flex;flex-direction:column;
+  }
+  .tagrow{display:flex;justify-content:space-between;align-items:center;gap:10px;
+          font-size:11.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .tag{background:#eef2ff;color:#4338ca;border-radius:999px;padding:4px 9px;font-weight:600;
+       letter-spacing:.3px;text-transform:none;font-size:11.5px}
+  .tag.pat{background:#ecfeff;color:#0e7490}
+  .tag.star{background:#fef3c7;color:#92400e}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+
+  .front{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+         text-align:center;padding:18px 0 8px}
+  .hanzi{font-size:clamp(46px,10vw,76px);line-height:1.15;font-weight:700;letter-spacing:2px;
+         font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",sans-serif}
+  .hanzi.small{font-size:clamp(24px,4.6vw,36px);letter-spacing:1px;line-height:1.35}
+  .hint{margin-top:16px;font-size:12.5px;color:var(--muted)}
+
+  .answer{border-top:1px dashed var(--line);margin-top:16px;padding-top:16px;display:none}
+  .answer.show{display:block;animation:rise .18s ease-out}
+  @keyframes rise{from{transform:translateY(7px)}to{transform:none}}
+  .card.shown .front{justify-content:flex-start;padding:6px 0 0;flex:none}
+  .card.shown .hanzi{font-size:clamp(30px,5.4vw,44px);letter-spacing:1px}
+  .card.shown .hanzi.small{font-size:clamp(20px,3.4vw,27px)}
+  .py{font-size:19px;color:var(--accent2);font-weight:600;letter-spacing:.3px}
+  .en{font-size:17px;color:#111827;margin-top:6px;font-weight:500}
+  .ex{margin-top:14px;padding:12px 14px;background:#f8fafc;border-left:3px solid var(--accent);
+      border-radius:10px}
+  .ex + .ex{margin-top:9px}
+  .ex .zh{font-size:17.5px;font-weight:600;line-height:1.6;
+          font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+  .ex .p{font-size:13px;color:var(--accent2);margin-top:4px;font-style:italic}
+  .ex .t{font-size:13.5px;color:#374151;margin-top:3px}
+  .notes{margin-top:14px;font-size:13px;color:#374151;background:#fffbeb;border:1px solid #fde68a;
+         border-radius:10px;padding:10px 12px}
+  .notes b{color:#92400e}
+  .src{margin-top:12px;font-size:11.5px;color:#9ca3af}
+
+  .nav{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:18px;flex-wrap:wrap}
+  .counter{font-size:13px;color:#cbd5e1;min-width:110px;text-align:center}
+  .prog{height:5px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:14px;overflow:hidden}
+  .prog i{display:block;height:100%;width:0;border-radius:99px;
+          background:linear-gradient(90deg,#6366f1,#22d3ee);transition:width .25s}
+  .empty{color:#cbd5e1;text-align:center;padding:40px 10px;font-size:14px}
+  kbd{background:rgba(255,255,255,.14);border-radius:5px;padding:1px 6px;font-size:11px;
+      border:1px solid rgba(255,255,255,.2)}
+  footer{text-align:center;color:#94a3b8;font-size:11.5px;margin-top:26px;line-height:1.9}
+  @media (max-width:520px){
+    .card{padding:20px 16px;min-height:300px;border-radius:16px}
+    .tagrow{font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>汉语 Flashcards · Lessons 25–34</h1>
+    <div class="sub">Vocab + sentence patterns, 2 example sentences per card</div>
+    <div class="stats">
+      <span class="pill">Total <b id="nTotal">0</b></span>
+      <span class="pill">Vocabulary <b id="nWords">0</b></span>
+      <span class="pill">Patterns <b id="nPat">0</b></span>
+      <span class="pill">★ High priority <b id="nHi">0</b></span>
+    </div>
+  </header>
+
+  <div class="bar">
+    <select id="lessonSel"></select>
+    <button id="hiBtn" title="Show only words that repeat across the slides">★ High priority</button>
+    <button id="shuffleBtn" title="Shuffle the current set">🔀 Shuffle</button>
+    <button id="resetBtn" title="Back to slide order">↺ Reset order</button>
+  </div>
+
+  <div class="progress-wrap"><div class="prog"><i id="progBar"></i></div></div>
+
+  <div class="card-shell">
+    <div class="card" id="card">
+      <div class="tagrow">
+        <div class="tags" id="cardTags"></div>
+        <div id="cardSrc"></div>
+      </div>
+      <div class="front">
+        <div class="hanzi" id="hanzi">—</div>
+        <div class="hint" id="hint">Say it out loud, then press <kbd>space</kbd> to reveal</div>
+      </div>
+      <div class="answer" id="answer">
+        <div class="py" id="py"></div>
+        <div class="en" id="en"></div>
+        <div id="exWrap"></div>
+        <div class="notes" id="notes"></div>
+        <div class="src" id="srcLine"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button id="prevBtn">← Prev</button>
+    <button class="primary" id="flipBtn">Show answer</button>
+    <button id="nextBtn">Next →</button>
+    <div class="counter" id="counter">0 / 0</div>
+  </div>
+
+  <footer>
+    <kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>space</kbd> reveal · <kbd>s</kbd> shuffle<br>
+    Source: lesson slide exports (25-1 … 34-2). No words outside those files.
+  </footer>
+</div>
+
+<script>
+const ALL = /*__DATA__*/;
+const LESSONS = /*__LESSONS__*/;
+
+const SRC_LABEL = {
+  "25-1":"25-1 · 我的家乡冬天比北京暖和（一）",
+  "25-2":"25-2 · 我的家乡冬天比北京暖和（二）",
+  "26-1":"26-1 · 我们国家的菜没有四川菜那么辣（一）",
+  "26-2":"26-2 · 我们国家的菜没有四川菜那么辣（二）",
+  "27-1":"27-1 · 上海跟北京不一样（一）",
+  "27-2":"27-2 · 上海跟北京不一样（二）",
+  "28-1":"28-1 · 秋天要到了（一）",
+  "28-2":"28-2 · 秋天要到了（二）",
+  "29-1":"29-1 · 今天下午你去哪儿了？",
+  "29-2":"29-2 · 他还没回来呢",
+  "31-1":"31-1 · 我试了试这件毛衣",
+  "31-2":"31-2 · 她买了不少工艺品",
+  "32-1":"32-1 · 我下了课就去看房子",
+  "32-2":"32-2 · 我搬家了",
+  "34-1":"34-1 · 我不想再吃食堂的菜了",
+  "34-2":"34-2 · 还是你点菜吧"
+};
+
+document.getElementById('nTotal').textContent = ALL.length;
+document.getElementById('nWords').textContent = ALL.filter(c=>c.type==='word').length;
+document.getElementById('nPat').textContent   = ALL.filter(c=>c.type==='pattern').length;
+document.getElementById('nHi').textContent    = ALL.filter(c=>c.hi).length;
+
+const sel = document.getElementById('lessonSel');
+sel.innerHTML = '<option value="all">All lessons ('+ALL.length+')</option>' +
+  LESSONS.map(l=>{
+    const n = ALL.filter(c=>c.src.startsWith(l.k+'-')).length;
+    return '<option value="'+l.k+'">'+l.t+' ('+n+')</option>';
+  }).join('');
+
+let deck = ALL.slice();
+let idx = 0;
+let shown = false;
+let hiOnly = false;
+
+function rebuild(){
+  const lesson = sel.value;
+  deck = ALL.filter(c => (lesson==='all' || c.src.startsWith(lesson+'-')) && (!hiOnly || c.hi));
+  idx = 0; shown = false; render();
+}
+
+function esc(s){return String(s);}
+
+function render(){
+  const total = deck.length;
+  const cardEl = document.getElementById('card');
+  const ans = document.getElementById('answer');
+  const tags = document.getElementById('cardTags');
+
+  document.getElementById('counter').textContent = total ? (idx+1)+' / '+total : '0 / 0';
+  document.getElementById('progBar').style.width = total ? ((idx+1)/total*100)+'%' : '0%';
+
+  if(!total){
+    document.getElementById('hanzi').textContent = '没有卡片';
+    document.getElementById('hint').textContent = 'No cards match this filter — pick another lesson.';
+    document.getElementById('hanzi').className = 'hanzi small';
+    ans.classList.remove('show'); tags.innerHTML='';
+    document.getElementById('cardSrc').textContent='';
+    document.getElementById('flipBtn').textContent='Show answer';
+    return;
+  }
+
+  const c = deck[idx];
+  tags.innerHTML =
+    (c.type==='pattern' ? '<span class="tag pat">Sentence pattern</span>'
+                        : '<span class="tag">Vocabulary</span>') +
+    (c.hi ? '<span class="tag star">★ high priority</span>' : '');
+  document.getElementById('cardSrc').textContent = c.id;
+  document.getElementById('hanzi').textContent = c.cn;
+  document.getElementById('hanzi').className = c.cn.length>8 ? 'hanzi small' : 'hanzi';
+
+  document.getElementById('py').textContent = c.py;
+  document.getElementById('en').textContent = c.en;
+  document.getElementById('exWrap').innerHTML = c.ex.map(e =>
+      '<div class="ex"><div class="zh">'+esc(e[0])+'</div>'+
+      '<div class="p">'+esc(e[1])+'</div>'+
+      '<div class="t">'+esc(e[2])+'</div></div>').join('');
+  document.getElementById('notes').innerHTML = '<b>Notes:</b> '+esc(c.notes||'—');
+  document.getElementById('srcLine').textContent = 'Source: '+(SRC_LABEL[c.src]||c.src);
+
+  ans.classList.toggle('show', shown);
+  cardEl.classList.toggle('shown', shown);
+  document.getElementById('hint').textContent = shown
+      ? 'Press space to hide the answer'
+      : 'Say it out loud, then press space to reveal';
+  document.getElementById('flipBtn').textContent = shown ? 'Hide answer' : 'Show answer';
+}
+
+function step(d){
+  if(!deck.length) return;
+  idx = (idx + d + deck.length) % deck.length;
+  shown = false; render();
+}
+function toggle(){
+  if(!deck.length) return;
+  shown = !shown; render();
+}
+function shuffle(){
+  for(let i=deck.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  idx=0; shown=false; render();
+}
+
+sel.addEventListener('change', rebuild);
+document.getElementById('hiBtn').addEventListener('click', e=>{
+  hiOnly = !hiOnly;
+  e.currentTarget.classList.toggle('on', hiOnly);
+  rebuild();
+});
+document.getElementById('shuffleBtn').addEventListener('click', shuffle);
+document.getElementById('resetBtn').addEventListener('click', ()=>{ deck = deck.slice().sort((a,b)=>ALL.indexOf(a)-ALL.indexOf(b)); idx=0; shown=false; render(); });
+document.getElementById('prevBtn').addEventListener('click', ()=>step(-1));
+document.getElementById('nextBtn').addEventListener('click', ()=>step(1));
+document.getElementById('flipBtn').addEventListener('click', toggle);
+document.getElementById('card').addEventListener('click', e=>{
+  if(e.target.closest('a')) return;
+  toggle();
+});
+document.addEventListener('keydown', e=>{
+  if(e.target.tagName==='SELECT') return;
+  if(e.key==='ArrowRight'){e.preventDefault();step(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}
+  else if(e.key===' '){e.preventDefault();toggle();}
+  else if(e.key==='s'||e.key==='S'){shuffle();}
+});
+
+render();
+</script>
+</body>
+</html>
