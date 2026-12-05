@@ -128,6 +128,45 @@
   .empty{padding:16px;border:1px dashed var(--line);border-radius:var(--r);
     color:var(--muted);font-size:13px;text-align:center}
 
+  /* ---------- flashcard game (same components, plus two semantic states) ---------- */
+  .game-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:16px;margin-bottom:18px}
+  .game-card h2{margin:0 0 4px;font-size:16px;font-weight:750}
+  .game-card p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .game-top{display:flex;align-items:center;gap:12px;padding:12px 0 16px}
+  .game-prog{flex:1;height:8px;background:#e9e9f0;border-radius:99px;overflow:hidden}
+  .game-prog i{display:block;height:100%;width:0;background:var(--accent);
+    transition:width .2s ease}
+  .game-count{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .prompt{background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:26px 18px;text-align:center;margin-bottom:12px}
+  .prompt .big{margin:0;font-size:42px}
+  .prompt .big.long{font-size:24px;letter-spacing:0;line-height:1.4}
+  body.playing footer{display:none}
+  .prompt .py{margin-top:8px;font-size:15px}
+  .prompt .hidden{visibility:hidden}
+  .choices{display:flex;flex-direction:column;gap:8px}
+  .choice{min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;
+    text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .12s ease,border-color .12s ease,color .12s ease}
+  .choice:active{background:#ededf4}
+  .choice.ok{border-color:#1f9d55;background:#f1faf4;color:#177a41}
+  .choice.no{border-color:#c93c3c;background:#fdf2f2;color:#a82d2d}
+  .choice:disabled{cursor:default}
+  .feedback{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    padding:14px 16px;margin-top:12px}
+  .feedback.show{display:block}
+  .feedback .verdict{margin:0 0 8px;font-size:13.5px;font-weight:750}
+  .feedback .verdict.ok{color:#177a41}
+  .feedback .verdict.no{color:#a82d2d}
+  .result{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;
+    text-align:center}
+  .result h2{margin:0 0 6px;font-size:19px}
+  .result .score{margin:0 0 4px;font-size:15px;font-weight:700}
+  .result .note{margin:0 0 16px;font-size:13px;color:var(--muted)}
+  .result .btn{margin:4px 4px 0}
+
   footer{padding:8px 16px 36px;color:var(--muted);font-size:11.5px;text-align:center}
 
   @media (max-width:560px){
@@ -154,6 +193,11 @@
   <section class="view active" id="home">
     <h2 class="page-title">课程 Lessons</h2>
     <p class="page-sub">Choose a lesson to study</p>
+    <section class="game-card">
+      <h2>闪卡游戏 Flashcard Game</h2>
+      <p>Quick memorisation round: pick the right meaning, then see the word in a sentence.</p>
+      <button class="btn primary wide" id="startMixed">开始游戏 Start Game</button>
+    </section>
     <div class="lesson-list">__LESSON_LIST__</div>
   </section>
 
@@ -172,6 +216,30 @@
     </div>
     __LESSON_PAGES__
   </section>
+
+  <!-- ============ flashcard game ============ -->
+  <section class="view" id="game">
+    <div class="game-top">
+      <button class="btn" id="quitBtn">退出 Exit</button>
+      <div class="game-prog"><i id="gameBar"></i></div>
+      <span class="game-count" id="gameCount"></span>
+    </div>
+    <div id="gamePlay">
+      <div class="prompt">
+        <p class="big cn" id="promptWord"></p>
+        <p class="py" id="promptPy"></p>
+      </div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback">
+        <p class="verdict" id="verdict"></p>
+        <p class="zh cn" id="fbZh"></p>
+        <p class="py" id="fbPy"></p>
+        <p class="en" id="fbEn"></p>
+      </div>
+      <div id="gameNext" style="margin-top:12px"></div>
+    </div>
+    <div id="resultWrap" hidden></div>
+  </section>
 </main>
 
 <footer>Content taken only from the Chinese course slides, lessons 第二十五课 onward.</footer>
@@ -179,7 +247,8 @@
 <script>
   var views = {
     home: document.getElementById('home'),
-    lesson: document.getElementById('lesson')
+    lesson: document.getElementById('lesson'),
+    game: document.getElementById('game')
   };
   var pages = document.querySelectorAll('.lesson-page');
 
@@ -187,6 +256,7 @@
     Object.keys(views).forEach(function (k) {
       views[k].classList.toggle('active', k === name);
     });
+    document.body.classList.toggle('playing', name === 'game');
     window.scrollTo(0, 0);
   }
 
@@ -210,6 +280,9 @@
     }
     if (e.target.closest('#backBtn')) { showView('home'); return; }
 
+    var start = e.target.closest('.js-start');
+    if (start) { startGame(start.getAttribute('data-lesson')); return; }
+
     var jump = e.target.closest('[data-jump]');
     if (jump) {
       var page = document.querySelector('.lesson-page:not([hidden])');
@@ -225,6 +298,161 @@
       py.setAttribute('aria-pressed', String(hidden));
       py.textContent = hidden ? 'Show Pinyin' : 'Hide Pinyin';
     }
+  });
+
+  /* ================= flashcard game ================= */
+  var CNU = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  function cnNum(n) { return (n >= 0 && n <= 10) ? CNU[n] : CNU[10]; }
+
+  var ROUND = 10;
+  var GAME = { deck: [], idx: 0, score: 0, answered: false, back: 'home', pool: [] };
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function startGame(lesson) {
+    var scope = lesson
+      ? document.querySelector('.lesson-page[data-lesson="' + lesson + '"]')
+      : document;
+    var pool = [].slice.call(scope.querySelectorAll('.sec[data-sec="cards"] .card'));
+    if (pool.length < 2) return;
+
+    GAME.pool = pool;
+    GAME.deck = shuffle(pool.slice()).slice(0, Math.min(ROUND, pool.length));
+    GAME.idx = 0;
+    GAME.score = 0;
+    GAME.answered = false;
+    GAME.back = lesson ? 'lesson' : 'home';
+    GAME.lesson = lesson || null;
+
+    document.getElementById('gamePlay').hidden = false;
+    document.getElementById('resultWrap').hidden = true;
+    document.getElementById('resultWrap').innerHTML = '';
+    document.getElementById('gameBar').style.width = '0%';
+    showView('game');
+    renderCard();
+  }
+
+  function renderCard() {
+    var c = GAME.deck[GAME.idx];
+    var total = GAME.deck.length;
+    var ans = c.getAttribute('data-ans');
+
+    document.getElementById('gameBar').style.width = (GAME.idx / total * 100) + '%';
+    document.getElementById('gameCount').textContent =
+      '第' + cnNum(GAME.idx + 1) + '张 · 共' + cnNum(total) + '张';
+
+    var word = document.getElementById('promptWord');
+    word.textContent = c.getAttribute('data-cn');
+    word.className = 'big cn' + (c.getAttribute('data-cn').length > 6 ? ' long' : '');
+    var py = document.getElementById('promptPy');
+    py.textContent = c.getAttribute('data-py');
+    py.classList.add('hidden');
+
+    /* distractors first from the same lesson, then from the whole course */
+    var host = c.closest('.lesson-page');
+    var local = host
+      ? [].slice.call(host.querySelectorAll('.sec[data-sec="cards"] .card'))
+      : GAME.pool;
+    var source = local.length >= 4 ? local : GAME.pool;
+    var others = shuffle(source.filter(function (x) {
+      return x.getAttribute('data-ans') !== ans;
+    }).slice()).slice(0, 3);
+    var opts = shuffle([c].concat(others));
+
+    var box = document.getElementById('choices');
+    box.innerHTML = '';
+    opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.className = 'choice';
+      b.type = 'button';
+      b.textContent = o.getAttribute('data-ans');
+      b.setAttribute('data-ans', o.getAttribute('data-ans'));
+      b.addEventListener('click', function () { answerCard(b); });
+      box.appendChild(b);
+    });
+
+    document.getElementById('feedback').classList.remove('show');
+    document.getElementById('gameNext').innerHTML = '';
+    GAME.answered = false;
+  }
+
+  function answerCard(btn) {
+    if (GAME.answered) return;
+    GAME.answered = true;
+
+    var c = GAME.deck[GAME.idx];
+    var right = c.getAttribute('data-ans');
+    var correct = btn.getAttribute('data-ans') === right;
+
+    [].forEach.call(document.querySelectorAll('#choices .choice'), function (b) {
+      b.disabled = true;
+      if (b.getAttribute('data-ans') === right) b.classList.add('ok');
+    });
+    if (correct) { GAME.score++; } else { btn.classList.add('no'); }
+
+    document.getElementById('promptPy').classList.remove('hidden');
+
+    var fb = document.getElementById('feedback');
+    fb.classList.add('show');
+    var verdict = document.getElementById('verdict');
+    verdict.textContent = correct ? '答对了 Correct!' : '不对 Not quite — check the answer above';
+    verdict.className = 'verdict ' + (correct ? 'ok' : 'no');
+    document.getElementById('fbZh').textContent = c.getAttribute('data-ex-zh');
+    document.getElementById('fbPy').textContent = c.getAttribute('data-ex-py');
+    document.getElementById('fbEn').textContent = c.getAttribute('data-ex-en');
+
+    document.getElementById('gameBar').style.width =
+      ((GAME.idx + 1) / GAME.deck.length * 100) + '%';
+
+    var last = GAME.idx === GAME.deck.length - 1;
+    var next = document.createElement('button');
+    next.className = 'btn primary wide';
+    next.type = 'button';
+    next.textContent = last ? '查看结果 See Results' : '继续 Continue';
+    next.addEventListener('click', function () {
+      if (last) { showResult(); } else { GAME.idx++; renderCard(); }
+    });
+    var holder = document.getElementById('gameNext');
+    holder.innerHTML = '';
+    holder.appendChild(next);
+  }
+
+  function showResult() {
+    document.getElementById('gamePlay').hidden = true;
+    var total = GAME.deck.length, score = GAME.score;
+    var ratio = score / total;
+    var note = ratio >= 0.8 ? '太棒了！Keep it going.'
+             : ratio >= 0.5 ? '不错！One more round will lock it in.'
+             : '继续加油！Go through the lesson, then try again.';
+
+    var wrap = document.getElementById('resultWrap');
+    wrap.hidden = false;
+    wrap.innerHTML =
+      '<div class="result"><h2>本轮完成 Round Complete</h2>' +
+      '<p class="score">答对 ' + cnNum(score) + ' / 共 ' + cnNum(total) + ' 张</p>' +
+      '<p class="note">' + note + '</p>' +
+      '<button class="btn primary" type="button" id="againBtn">再玩一次 Play Again</button>' +
+      '<button class="btn" type="button" id="doneBtn">返回 Back</button></div>';
+
+    document.getElementById('againBtn').addEventListener('click', function () {
+      startGame(GAME.back === 'lesson' ? GAME.lesson : null);
+    });
+    document.getElementById('doneBtn').addEventListener('click', function () {
+      showView(GAME.back);
+    });
+  }
+
+  document.getElementById('startMixed').addEventListener('click', function () {
+    startGame(null);
+  });
+  document.getElementById('quitBtn').addEventListener('click', function () {
+    showView(GAME.back);
   });
 </script>
 </body>

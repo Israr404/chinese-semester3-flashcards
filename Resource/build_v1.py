@@ -242,9 +242,10 @@ with open(md_path, "w", encoding="utf-8", newline="\n") as f:
 # ---------------------------------------------------------------- html fragments
 E = html.escape
 
-def card(vals, tag=None, meta=None, examples=(), show_pos=False):
-    """One uniform card. vals: dict with cn/py/pron/en."""
-    out = ['<div class="card">']
+def card(vals, tag=None, meta=None, examples=(), data=None):
+    """One uniform card. vals: dict with cn/py/pron. `data` adds game attributes."""
+    attrs = "".join(' data-%s="%s"' % (k, E(v)) for k, v in (data or {}).items())
+    out = ['<div class="card"%s>' % attrs]
     out.append('<div class="row"><p class="big cn%s">%s</p>%s</div>'
                % (" long" if len(vals["cn"]) > 6 else "", E(vals["cn"]),
                   '<span class="tag%s">%s</span>' % (" g" if tag and tag[1] else "", E(tag[0])) if tag else ""))
@@ -285,8 +286,17 @@ def f_html(c):
     pos = POS.get(c["cn"], "") if c["type"] == "word" else ""
     vals = {"cn": tx(c["cn"], "cn"), "py": tx(c["py"], "en"), "pron": pron.get(c["cn"], "—")}
     meta = ('<b>%s</b> ' % E(pos) if pos else "") + E(tx(c["en"], "en"))
+    game = {
+        "cn": tx(c["cn"], "cn"),
+        "py": tx(c["py"], "en"),
+        "ans": tx(c["en"], "en"),
+        "ex-zh": tx(ex_zh, "cn"),
+        "ex-py": tx(ex_py, "en"),
+        "ex-en": tx(ex_en, "en"),
+    }
     return card(vals, tag=kind, meta=meta,
-                examples=[(tx(ex_zh, "cn"), tx(ex_py, "en"), tx(ex_en, "en"))])
+                examples=[(tx(ex_zh, "cn"), tx(ex_py, "en"), tx(ex_en, "en"))],
+                data=game)
 
 def r_html(r):
     lines = "".join(
@@ -339,6 +349,10 @@ for k, topic in LESSONS:
     v_body = "".join(v_html(c) for c in b["vocab"])
     r_body = "".join(r_html(r) for r in b["reading"])
     f_body = "".join(f_html(c) for c in b["cards"])
+    if f_body:
+        f_body = ('<button class="btn primary wide js-start" type="button" data-lesson="%s" '
+                  'style="margin-bottom:10px">开始闪卡游戏 Start flashcard game</button>' % k
+                  + f_body)
     pages.append(
         '<article class="lesson-page cn-page" data-lesson="%s" hidden>%s%s%s%s</article>'
         % (k,
