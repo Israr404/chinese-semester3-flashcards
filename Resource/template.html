@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chinese Semester 3 learning resource — grammar, vocabulary, reading and flashcards from lessons 25-34.">
+<title>Chinese Semester 3 — Learning Resource</title>
+<style>
+  :root{
+    --header:#1a1a2e; --accent:#e94560; --bg:#f7f7f7;
+    --ink:#1a1a2e; --muted:#5b6178; --line:#e6e6ee; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,
+      "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .cn{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC","Source Han Sans SC",sans-serif}
+
+  /* ---------- header ---------- */
+  header{
+    background:var(--header);color:#fff;padding:18px 22px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  header .logo{flex:none;width:64px;height:64px;display:block}
+  header h1{margin:0;font-size:clamp(17px,2.4vw,24px);font-weight:750;letter-spacing:-.3px}
+  header p{margin:3px 0 0;font-size:12.5px;color:#b9bfd4}
+  header .rule{flex:1}
+  header .counts{display:flex;gap:7px;flex-wrap:wrap}
+  header .counts span{
+    font-size:11px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+    padding:4px 9px;border-radius:99px;color:#dfe3f0;
+  }
+  header .counts b{color:#fff}
+
+  /* ---------- tabs ---------- */
+  nav.tabs{
+    position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+    display:flex;gap:2px;padding:0 14px;overflow-x:auto;
+  }
+  nav.tabs button{
+    font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);background:none;
+    border:0;border-bottom:3px solid transparent;padding:13px 15px;cursor:pointer;
+    white-space:nowrap;transition:.15s;
+  }
+  nav.tabs button:hover{color:var(--ink)}
+  nav.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+
+  main{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+  section.panel{display:none}
+  section.panel.active{display:block;animation:fade .22s ease-out}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .panel-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:4px 0 16px;flex-wrap:wrap;
+  }
+  .panel-bar h2{margin:0;font-size:17px;letter-spacing:-.2px}
+  .panel-bar h2 small{display:block;font-size:12px;color:var(--muted);font-weight:500;
+    letter-spacing:0;margin-top:2px}
+  button.toggle{
+    font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;
+    background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;
+    padding:9px 14px;transition:.15s;display:inline-flex;align-items:center;gap:7px;
+  }
+  button.toggle:hover{border-color:var(--accent);color:var(--accent)}
+  button.toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .nopy .py{display:none}
+
+  /* ---------- grammar ---------- */
+  .gcard{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(26,26,46,.04);
+  }
+  .gcard .gid{
+    display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1px;
+    color:var(--accent);background:#fdecef;border-radius:6px;padding:2px 7px;margin-bottom:8px;
+  }
+  .gcard h3{margin:0 0 6px;font-size:15.5px}
+  .struct{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+    background:#f3f4f8;border-left:3px solid var(--accent);border-radius:6px;
+    padding:7px 10px;margin:8px 0;color:#33384d;overflow-x:auto;
+  }
+  .expl{margin:6px 0 10px;font-size:13.5px;color:var(--muted)}
+  .ex{background:#fafafc;border:1px solid var(--line);border-radius:10px;
+    padding:9px 12px;margin-top:7px}
+  .ex .zh{font-size:17px;font-weight:650;margin:0}
+  .ex .py{margin:2px 0 0;font-size:13px;color:var(--accent);font-style:italic}
+  .ex .en{margin:2px 0 0;font-size:13px;color:var(--muted)}
+
+  /* ---------- vocabulary + flashcards grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px}
+  .vcard{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;
+    box-shadow:0 1px 2px rgba(26,26,46,.04);display:flex;flex-direction:column;gap:6px;
+    transition:.16s;
+  }
+  .vcard:hover{border-color:#f3b6c1;box-shadow:0 8px 22px -12px rgba(233,69,96,.5)}
+  .vcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .vcard .word{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:1px}
+  .vcard .word.small{font-size:23px;letter-spacing:0}
+  .tag{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    background:#f3f4f8;color:#5b6178;border-radius:5px;padding:3px 6px;white-space:nowrap}
+  .tag.g{background:#fdecef;color:#b3233c}
+  .vcard .py{margin:0;font-size:14.5px;color:var(--accent);font-weight:650}
+  .vcard .pron{margin:0;font-size:12.5px;color:var(--muted);font-style:italic}
+  .vcard .meta{margin:2px 0 0;font-size:12.5px;color:var(--ink)}
+  .vcard .meta b{color:var(--accent);font-weight:700;font-size:11.5px;letter-spacing:.3px}
+  .vcard .exline{margin-top:auto;border-top:1px dashed var(--line);padding-top:8px}
+  .vcard .exline .zh{font-size:14.5px;font-weight:600;margin:0}
+  .vcard .exline .py{margin:2px 0 0;font-size:11.5px;color:var(--accent);font-style:italic;
+    font-weight:500}
+  .vcard .exline .en{margin:1px 0 0;font-size:12px;color:var(--muted)}
+
+  /* ---------- reading ---------- */
+  .passage{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(26,26,46,.04)}
+  .passage > h3{margin:0 0 2px;font-size:16.5px}
+  .passage .src{font-size:11.5px;color:var(--muted);letter-spacing:.3px;margin-bottom:12px}
+  .line{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;
+    border-bottom:1px solid #f2f2f7}
+  .line:last-of-type{border-bottom:0}
+  .line .who{font-size:12px;font-weight:700;color:var(--accent);padding-top:3px}
+  .line .zh{font-size:16.5px;font-weight:600;margin:0;line-height:1.6}
+  .line .py{margin:2px 0 0;font-size:13px;color:var(--accent);font-style:italic}
+  .line .en{margin:2px 0 0;font-size:13px;color:var(--muted)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;padding-top:12px;
+    border-top:1px solid var(--line)}
+  .chips span{font-size:12px;background:#f3f4f8;border-radius:6px;padding:4px 8px;color:#33384d}
+  .qs{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+  .qs h4{margin:0 0 6px;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--muted)}
+  .qs ol{margin:0;padding-left:20px}
+  .qs li{font-size:13.5px;margin-bottom:5px}
+  .qs li em{display:block;color:var(--muted);font-size:12.5px;font-style:normal}
+
+  footer.site{max-width:1080px;margin:0 auto;padding:0 18px 50px;color:var(--muted);
+    font-size:12px;text-align:center;line-height:1.8}
+  @media (max-width:620px){
+    header{padding:14px 15px;gap:12px}
+    header .logo{width:52px;height:52px}
+    main{padding:16px 12px 50px}
+    .grid{grid-template-columns:1fr}
+    .line{grid-template-columns:1fr;gap:2px}
+    .line .who{padding-top:0}
+    .vcard .word{font-size:30px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="logo" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#1a1a2e" stroke="#e94560" stroke-width="3"/><text x="32" y="30" font-family="serif" font-size="22" fill="#e94560" text-anchor="middle" font-weight="bold">汉</text><text x="32" y="50" font-family="sans-serif" font-size="10" fill="#ffffff" text-anchor="middle">BEIHANG</text></svg>
+  <div>
+    <h1>Chinese Semester 3 — Learning Resource</h1>
+    <p>语法 · 词汇 · 阅读 · 闪卡 &nbsp;—&nbsp; built only from the lesson 25–34 slides</p>
+  </div>
+  <div class="rule"></div>
+  <div class="counts">
+    <span><b>__N_G__</b> grammar</span>
+    <span><b>__N_V__</b> words</span>
+    <span><b>__N_R__</b> passages</span>
+    <span><b>__N_C__</b> cards</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-panel="grammar">语法 Grammar</button>
+  <button role="tab" aria-selected="false" data-panel="vocab">词汇 Vocabulary</button>
+  <button role="tab" aria-selected="false" data-panel="reading">阅读 Reading</button>
+  <button role="tab" aria-selected="false" data-panel="flashcards">闪卡 Flashcards</button>
+</nav>
+
+<main>
+  <section class="panel active" id="grammar">
+    <div class="panel-bar">
+      <h2>语法 Grammar<small>__N_G__ patterns · structure, meaning, examples from the slides</small></h2>
+      <button class="toggle" data-panel="grammar" aria-pressed="false">Hide pinyin</button>
+    </div>
+    __GRAMMAR__
+  </section>
+
+  <section class="panel" id="vocab">
+    <div class="panel-bar">
+      <h2>词汇 Vocabulary<small>__N_V__ words · pinyin, English pronunciation guide, part of speech, example</small></h2>
+      <button class="toggle" data-panel="vocab" aria-pressed="false">Hide pinyin</button>
+    </div>
+    <div class="grid">__VOCAB__</div>
+  </section>
+
+  <section class="panel" id="reading">
+    <div class="panel-bar">
+      <h2>阅读 Reading<small>__N_R__ passages · full text, pinyin, translation, questions</small></h2>
+      <button class="toggle" data-panel="reading" aria-pressed="false">Hide pinyin</button>
+    </div>
+    __READING__
+  </section>
+
+  <section class="panel" id="flashcards">
+    <div class="panel-bar">
+      <h2>闪卡 Flashcards<small>__N_C__ cards · vocabulary, grammar patterns and review</small></h2>
+      <button class="toggle" data-panel="flashcards" aria-pressed="false">Hide pinyin</button>
+    </div>
+    <div class="grid">__CARDS__</div>
+  </section>
+</main>
+
+<footer class="site">
+  Content taken only from the Semester 3 Chinese lecture slides (lessons 25–34).
+  Pronunciation guides are approximate English spellings — the pinyin carries the tone.
+</footer>
+
+<script>
+  var tabs = document.querySelectorAll('nav.tabs button');
+  var panels = document.querySelectorAll('section.panel');
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+      panels.forEach(function (p) { p.classList.toggle('active', p.id === btn.dataset.panel); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  document.querySelectorAll('button.toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = document.getElementById(btn.dataset.panel);
+      var hidden = panel.classList.toggle('nopy');
+      btn.setAttribute('aria-pressed', String(hidden));
+      btn.textContent = hidden ? 'Show pinyin' : 'Hide pinyin';
+    });
+  });
+</script>
+</body>
+</html>
