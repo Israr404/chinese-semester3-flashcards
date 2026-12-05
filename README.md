@@ -14,7 +14,7 @@ flashcard deck (**216 cards**, 2 example sentences each).
 | `Flashcards/data/*.json` | Card source data, one file per lesson |
 | `Flashcards/build.py` | Regenerates the `.md`, `.csv` and both `.html` files from `data/` + `template.html` |
 | `Mark Down Files/*.md` | Lecture slides converted to text (the source material) |
-| `Resource/` | Study resource: 24 grammar points, 196 words (pinyin + English pronunciation guide + POS), 17 reading passages with full pinyin and translation, 216 flashcards — as Markdown and as a 4-tab HTML page (`Resource/chinese-semester3-resource.html`) |
+| `Resource/` | Study resource as Markdown + two HTML builds: `chinese-lessons-resource.html` (v1 — lesson-first navigation, uniform mobile UI, no digits) and `chinese-semester3-resource.html` (v0 — four tabs) |
 
 ## The two screens
 
@@ -78,3 +78,4 @@ cards, then re-run — all three output files are regenerated.
 
 Each card: Chinese headword · pinyin with tone marks · English meaning ·
 **2 example sentences** (Chinese + pinyin + English) · notes · source slide.
+
