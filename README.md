@@ -79,3 +79,28 @@ cards, then re-run — all three output files are regenerated.
 Each card: Chinese headword · pinyin with tone marks · English meaning ·
 **2 example sentences** (Chinese + pinyin + English) · notes · source slide.
 
+
+## Hanbu app — free deployment
+
+`hanbu/` is an installable web app (PWA): manifest, service worker, icons and the
+whole app in one `index.html`. `Resource/hanbu-app.html` is the same app as a single
+shareable file.
+
+**Live URL** (GitHub Pages, free):
+
+```
+https://<user>.github.io/chinese-semester3-flashcards/hanbu/
+```
+
+Open it on a phone → browser menu → *Add to Home Screen* → it runs fullscreen and
+keeps working offline (the service worker caches the shell).
+
+Rebuild both copies with:
+
+```powershell
+python Resource/build_app.py
+```
+
+Free hosting options for a static file like this: GitHub Pages, Cloudflare Pages,
+Netlify, Vercel and Surge — all have a $0 tier that is enough here. Store
+publication is the only paid step (Google Play one-off fee, Apple yearly).
