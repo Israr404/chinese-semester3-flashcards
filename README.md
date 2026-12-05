@@ -7,13 +7,27 @@ flashcard deck (**216 cards**, 2 example sentences each).
 
 | Path | Contents |
 |---|---|
-| `index.html` | The interactive deck, published at the repo root so GitHub Pages serves it at the bare URL |
-| `Flashcards/Chinese_Flashcards.html` | Same interactive deck, named copy inside the folder |
+| `index.html` | **The app** — one self-contained file: branded landing page + the flashcard study view |
+| `Flashcards/Chinese_Flashcards.html` | Identical copy kept inside the folder |
 | `Flashcards/Chinese_Flashcards_All.md` | Printable deck, same cards in plain Markdown |
 | `Flashcards/Chinese_Flashcards_Anki.csv` | Anki / Excel import (Front, Back, Lesson, Source, Priority) |
 | `Flashcards/data/*.json` | Card source data, one file per lesson |
-| `Flashcards/build.py` | Regenerates the `.md`, `.csv` and `.html` from `data/` + `template.html` |
+| `Flashcards/build.py` | Regenerates the `.md`, `.csv` and both `.html` files from `data/` + `template.html` |
 | `Mark Down Files/*.md` | Lecture slides converted to text (the source material) |
+
+## The two screens
+
+**Home** — 北航 · 我们一起学汉语. Live card preview, deck stats, and one tile per lesson
+showing its card count and how many high-priority words it holds. Tapping a tile starts
+that lesson; a "continue" link appears once you've studied something
+(progress is saved in the browser, so it survives closing the tab).
+
+**Study** — the card. Chinese first, tap/space to reveal pinyin, meaning and **two
+example sentences** with pinyin and translation. Filter by lesson, filter to
+★ high-priority words only, shuffle, or reset to slide order. `←`/`→` move,
+`space` reveals, `s` shuffles, `esc` returns home.
+
+No frameworks, no network requests, no tracking — a single HTML file that works offline.
 
 ## 📱 Use it on your phone
 
