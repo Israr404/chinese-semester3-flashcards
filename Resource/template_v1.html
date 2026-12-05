@@ -128,6 +128,22 @@
   .empty{padding:16px;border:1px dashed var(--line);border-radius:var(--r);
     color:var(--muted);font-size:13px;text-align:center}
 
+  /* ---------- section options on the landing page ---------- */
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{
+    min-height:76px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);
+    background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;
+    display:flex;flex-direction:column;justify-content:center;gap:2px;
+    -webkit-tap-highlight-color:transparent;transition:background .12s ease,border-color .12s ease;
+  }
+  .opt:active{background:#ededf4;border-color:#d7d7e0}
+  .opt .ol{font-size:19px;font-weight:750;letter-spacing:.5px}
+  .opt .os{font-size:12.5px;color:var(--muted)}
+  .group{margin:22px 0 10px;font-size:12.5px;font-weight:750;letter-spacing:.6px;
+    color:var(--muted)}
+  .group:first-child{margin-top:0}
+  .play-all{margin-bottom:14px}
+
   /* ---------- flashcard game (same components, plus two semantic states) ---------- */
   .game-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);
     padding:16px;margin-bottom:18px}
@@ -191,14 +207,34 @@
 <main>
   <!-- ============ landing ============ -->
   <section class="view active" id="home">
-    <h2 class="page-title">课程 Lessons</h2>
-    <p class="page-sub">Choose a lesson to study</p>
-    <section class="game-card">
-      <h2>闪卡游戏 Flashcard Game</h2>
-      <p>Quick memorisation round: pick the right meaning, then see the word in a sentence.</p>
-      <button class="btn primary wide" id="startMixed">开始游戏 Start Game</button>
-    </section>
+    <h2 class="page-title">开始学习 Study</h2>
+    <p class="page-sub">Choose a section to work through every lesson</p>
+    <div class="opt-grid">
+      <button class="opt" type="button" data-browse="grammar">
+        <span class="ol cn">语法</span><span class="os">Grammar</span>
+      </button>
+      <button class="opt" type="button" data-browse="vocab">
+        <span class="ol cn">词汇</span><span class="os">Vocabulary</span>
+      </button>
+      <button class="opt" type="button" data-browse="reading">
+        <span class="ol cn">阅读</span><span class="os">Reading</span>
+      </button>
+      <button class="opt" type="button" data-browse="cards">
+        <span class="ol cn">闪卡</span><span class="os">Flashcards</span>
+      </button>
+    </div>
+    <h2 class="page-title" style="margin-top:26px">课程 Lessons</h2>
+    <p class="page-sub">Or pick one lesson to get its four sections</p>
     <div class="lesson-list">__LESSON_LIST__</div>
+  </section>
+
+  <!-- ============ browse one section across all lessons ============ -->
+  <section class="view" id="browse">
+    <div class="lesson-bar">
+      <button class="btn" id="browseBack" type="button">返回 Back</button>
+      <span class="now cn" id="browseNow"></span>
+    </div>
+    __BROWSE_PAGES__
   </section>
 
   <!-- ============ lesson pages ============ -->
@@ -247,10 +283,19 @@
 <script>
   var views = {
     home: document.getElementById('home'),
+    browse: document.getElementById('browse'),
     lesson: document.getElementById('lesson'),
     game: document.getElementById('game')
   };
   var pages = document.querySelectorAll('.lesson-page');
+  var browsePages = document.querySelectorAll('.browse-page');
+
+  var SECTION_TITLE = {
+    grammar: '全部 · 语法 Grammar',
+    vocab: '全部 · 词汇 Vocabulary',
+    reading: '全部 · 阅读 Reading',
+    cards: '全部 · 闪卡 Flashcards'
+  };
 
   function showView(name) {
     Object.keys(views).forEach(function (k) {
@@ -258,6 +303,14 @@
     });
     document.body.classList.toggle('playing', name === 'game');
     window.scrollTo(0, 0);
+  }
+
+  function openBrowse(kind) {
+    browsePages.forEach(function (p) {
+      p.hidden = p.getAttribute('data-kind') !== kind;
+    });
+    document.getElementById('browseNow').textContent = SECTION_TITLE[kind] || '';
+    showView('browse');
   }
 
   function openLesson(n, name) {
@@ -272,13 +325,22 @@
   }
 
   document.addEventListener('click', function (e) {
+    var opt = e.target.closest('[data-browse]');
+    if (opt) { openBrowse(opt.getAttribute('data-browse')); return; }
+
     var lessonBtn = e.target.closest('.lesson-btn');
     if (lessonBtn) {
       openLesson(lessonBtn.getAttribute('data-lesson'),
                  lessonBtn.getAttribute('data-name'));
       return;
     }
-    if (e.target.closest('#backBtn')) { showView('home'); return; }
+    if (e.target.closest('#backBtn') || e.target.closest('#browseBack')) {
+      showView('home');
+      return;
+    }
+
+    var gameAll = e.target.closest('.js-game-all');
+    if (gameAll) { startGame(null); return; }
 
     var start = e.target.closest('.js-start');
     if (start) { startGame(start.getAttribute('data-lesson')); return; }
@@ -316,9 +378,11 @@
   }
 
   function startGame(lesson) {
+    /* a lesson round uses that lesson's cards; a mixed round uses the
+       all-lessons flashcard page, so cards are never counted twice */
     var scope = lesson
       ? document.querySelector('.lesson-page[data-lesson="' + lesson + '"]')
-      : document;
+      : document.querySelector('.browse-page[data-kind="cards"]');
     var pool = [].slice.call(scope.querySelectorAll('.sec[data-sec="cards"] .card'));
     if (pool.length < 2) return;
 
@@ -327,7 +391,7 @@
     GAME.idx = 0;
     GAME.score = 0;
     GAME.answered = false;
-    GAME.back = lesson ? 'lesson' : 'home';
+    GAME.back = lesson ? 'lesson' : 'browse';
     GAME.lesson = lesson || null;
 
     document.getElementById('gamePlay').hidden = false;
@@ -448,9 +512,6 @@
     });
   }
 
-  document.getElementById('startMixed').addEventListener('click', function () {
-    startGame(null);
-  });
   document.getElementById('quitBtn').addEventListener('click', function () {
     showView(GAME.back);
   });

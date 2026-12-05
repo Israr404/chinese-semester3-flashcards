@@ -361,14 +361,42 @@ for k, topic in LESSONS:
            section("reading", "阅读", "Reading", r_body, "此课没有课文 No passage in this lesson"),
            section("cards", "闪卡", "Flashcards", f_body, "此课没有闪卡 No card in this lesson")))
 
+# ---- one page per section, covering every lesson in sequence ----
+def browse_page(kind, cn_label, en_label, pick):
+    blocks = []
+    for k, topic in LESSONS:
+        body = "".join(pick(by_lesson[k]))
+        if not body:
+            continue
+        blocks.append('<h3 class="group cn">%s · %s</h3>%s' % (E(lesson_name[k]), E(topic), body))
+    if kind == "cards":
+        blocks.insert(0, '<button class="btn primary wide js-game-all" type="button" '
+                         'style="margin-bottom:16px">开始游戏 Start Game</button>')
+    inner = section(kind, cn_label, en_label, "".join(blocks),
+                    "这一部分没有内容 Nothing in this section")
+    return ('<article class="browse-page" data-kind="%s" hidden>%s</article>' % (kind, inner))
+
+browse_pages = [
+    browse_page("grammar", "语法", "Grammar", lambda b: [g_html(g) for g in b["grammar"]]),
+    browse_page("vocab", "词汇", "Vocabulary", lambda b: [v_html(c) for c in b["vocab"]]),
+    browse_page("reading", "阅读", "Reading", lambda b: [r_html(r) for r in b["reading"]]),
+    browse_page("cards", "闪卡", "Flashcards", lambda b: [f_html(c) for c in b["cards"]]),
+]
+
 with open(os.path.join(ROOT, "template_v1.html"), encoding="utf-8") as f:
     tpl = f.read()
 out = (tpl
        .replace("__LESSON_LIST__", lesson_buttons)
+       .replace("__BROWSE_PAGES__", "\n".join(browse_pages))
        .replace("__LESSON_PAGES__", "\n".join(pages)))
 
 path = os.path.join(ROOT, "chinese-lessons-resource.html")
 with open(path, "w", encoding="utf-8", newline="\n") as f:
+    f.write(out)
+
+# the published site entry point: GitHub Pages serves this at the bare URL
+index_path = os.path.join(PARENT, "index.html")
+with open(index_path, "w", encoding="utf-8", newline="\n") as f:
     f.write(out)
 
 # ---------------------------------------------------------------- digit guard
