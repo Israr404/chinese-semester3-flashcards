@@ -587,11 +587,6 @@ function screenOnboarding(step = 0) {
 function screenLogin() {
   return { nav:false, html:`<div class="screen no-nav" style="max-width:420px;margin:0 auto">
     ${topbar('Welcome back', 'onboarding')}
-    <div class="card" style="display:flex;flex-direction:column;gap:6px;margin-bottom:20px">
-      <div class="eyebrow">Continue with</div>
-      <button class="btn" data-action="login-social">Continue with Google</button>
-      <button class="btn" data-action="login-social">Continue with Apple</button>
-    </div>
     <div class="field"><label>Email</label>
       <input class="input" inputmode="email" placeholder="you@example.com" id="email"></div>
     <div class="field"><label>Password</label>
@@ -1202,10 +1197,9 @@ document.addEventListener('click', e => {
     case 'onb-skip': S.onboarded = true; save(); go('login'); break;
     case 'onb-done': S.onboarded = true; save(); go('login'); break;
 
-    case 'login':
-    case 'login-social': {
+    case 'login': {
       const email = $('#email'); const pass = $('#password');
-      if (a === 'login' && (!email || !email.value || !pass || !pass.value)) {
+      if (!email || !email.value || !pass || !pass.value) {
         toast('Fill in both fields to continue', 'err', '✋'); break;
       }
       S.authed = true; S.onboarded = true; S.guest = false;
